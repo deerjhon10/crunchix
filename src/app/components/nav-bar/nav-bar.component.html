@@ -1,31 +1,82 @@
-<header class="site-header">
-  <div class="container nav-container">
-    <a routerLink="/" class="brand" aria-label="AMDAL FOOD Accueil">
-      AMDAL <span>FOOD</span>
-    </a>
+<!-- Top Amber Promo Announcement Bar (SandVPN signature) -->
+<a routerLink="/products" class="promo-strip">
+  <span>{{ t.translate('nav.promo') }}</span>
+</a>
 
-    <nav aria-label="Navigation principale" class="main-nav">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-        {{ t.translate('nav.home') }}
+<header class="nav-wrapper" [class.scrolled]="isScrolled">
+  <div class="nav-bar" [class.floating]="isScrolled">
+    <div class="nav-inner">
+      <a routerLink="/" class="brand" aria-label="AMDAL FOOD Accueil" (click)="closeMenu()">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M16 2 28 7v9c0 7.2-5 12.6-12 14-7-1.4-12-6.8-12-14V7l12-5Z" fill="url(#afShield)"/>
+            <text x="16" y="20.5" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800" font-family="system-ui, sans-serif">AF</text>
+            <defs>
+              <linearGradient id="afShield" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6c8cff"/>
+                <stop offset="1" stop-color="#22d3ee"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-wordmark">AMDAL<span>FOOD</span></span>
       </a>
-      <a routerLink="/products" routerLinkActive="active">
-        {{ t.translate('nav.products') }}
-      </a>
-      <a routerLink="/contact" routerLinkActive="active">
-        {{ t.translate('nav.contact') }}
-      </a>
-    </nav>
 
-    <div class="nav-actions">
-      <a routerLink="/contact" class="partner-btn">
-        {{ t.translate('nav.partner') }}
-      </a>
+      <nav aria-label="Navigation principale" class="main-nav">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+          {{ t.translate('nav.home') }}
+        </a>
+        <a routerLink="/products" routerLinkActive="active" class="nav-link">
+          {{ t.translate('nav.products') }}
+        </a>
+        <a routerLink="/contact" routerLinkActive="active" class="nav-link">
+          {{ t.translate('nav.contact') }}
+        </a>
+      </nav>
 
-      <div class="lang-switch" role="group" aria-label="Choix de la langue">
-        <button type="button" (click)="changeLang('fr')" [class.active]="t.getLanguage() === 'fr'">FR</button>
-        <button type="button" (click)="changeLang('en')" [class.active]="t.getLanguage() === 'en'">EN</button>
-        <button type="button" (click)="changeLang('ar')" [class.active]="t.getLanguage() === 'ar'">AR</button>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Choix de la langue">
+          <button type="button" (click)="changeLang('fr')" [class.active]="t.getLanguage() === 'fr'">FR</button>
+          <button type="button" (click)="changeLang('en')" [class.active]="t.getLanguage() === 'en'">EN</button>
+          <button type="button" (click)="changeLang('ar')" [class.active]="t.getLanguage() === 'ar'">AR</button>
+        </div>
+
+        <a routerLink="/products" class="btn-nav-ghost">
+          {{ t.translate('nav.products') }}
+        </a>
+
+        <a routerLink="/contact" class="btn-premium btn-nav-cta">
+          {{ t.translate('nav.partner') }}
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          (click)="toggleMenu()"
+          [attr.aria-expanded]="mobileMenuOpen"
+          aria-label="Menu"
+        >
+          <span class="bar" [class.open]="mobileMenuOpen"></span>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" [class.open]="mobileMenuOpen">
+      <nav class="mobile-nav" aria-label="Navigation mobile">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">
+          {{ t.translate('nav.home') }}
+        </a>
+        <a routerLink="/products" routerLinkActive="active" (click)="closeMenu()">
+          {{ t.translate('nav.products') }}
+        </a>
+        <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">
+          {{ t.translate('nav.contact') }}
+        </a>
+        <a routerLink="/contact" class="btn-premium mobile-cta" (click)="closeMenu()">
+          {{ t.translate('nav.partner') }} <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
     </div>
   </div>
 </header>

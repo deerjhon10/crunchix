@@ -1,47 +1,64 @@
 <app-nav-bar></app-nav-bar>
 
 <div class="products-page">
-  <!-- 1. Section Hero -->
-  <section aria-labelledby="crunchix-title" class="hero">
-    <div class="copy">
-      <span class="welcome">WELCOME</span>
-      <h1 id="crunchix-title">
-        <span>BIG CRUNCH.</span>
-        <span>BOLD FLAVOUR.</span>
-      </h1>
-      <p>{{ t.translate('prod.hero.desc') }}</p>
-      <div class="made">
-        <svg viewBox="0 0 30 20" width="30" height="20" aria-hidden="true" focusable="false">
-          <path fill="#002654" d="M0 0h10v20H0z"></path>
-          <path fill="white" d="M10 0h10v20H10z"></path>
-          <path fill="#ed2939" d="M20 0h10v20H20z"></path>
-        </svg>
-        MADE IN FRANCE
-      </div>
-    </div>
+  <!-- 1. Hero -->
+  <section aria-labelledby="crunchix-title" class="hero-wrap">
+    <div class="grid-strong" aria-hidden="true"></div>
+    <div class="container hero">
+      <div class="copy animate-fade-up">
+        <span class="hero-pill">CRUNCHIX · AMDAL FOOD</span>
+        <h1 id="crunchix-title">
+          <span>BIG CRUNCH.</span>
+          <span class="gx-blue">BOLD FLAVOUR.</span>
+        </h1>
+        <p>{{ t.translate('prod.hero.desc') }}</p>
 
-    <div aria-label="Les trois saveurs CRUNCHIX" class="hero-products">
-      <div class="product-card">
-        <img src="assets/images/sweet-pepper.jpg" alt="CRUNCHIX Sweet Pepper">
+        <div class="hero-meta-row">
+          <div class="made">
+            <svg viewBox="0 0 30 20" width="24" height="16" aria-hidden="true">
+              <path fill="#002654" d="M0 0h10v20H0z"></path>
+              <path fill="#ffffff" d="M10 0h10v20H10z"></path>
+              <path fill="#ed2939" d="M20 0h10v20H20z"></path>
+            </svg>
+            MADE IN FRANCE
+          </div>
+
+          <nav class="quick-anchors" aria-label="Accès rapide">
+            <a href="#hot-fire-title">Hot Fire</a>
+            <a href="#sweet-pepper-title">Sweet Pepper</a>
+            <a href="#cheddar-title">Cheddar</a>
+            <a href="#carton-title">12 × 150 g</a>
+            <a href="#lantico-title">L’Antico 1909</a>
+          </nav>
+        </div>
       </div>
-      <div class="product-card">
-        <img src="assets/images/cheddar.jpg" alt="CRUNCHIX Cheddar">
-      </div>
-      <div class="product-card">
-        <img src="assets/images/hot-fire.jpg" alt="CRUNCHIX Hot Fire">
+
+      <div aria-label="Les trois saveurs CRUNCHIX" class="hero-products animate-fade-up">
+        <a href="#sweet-pepper-title" class="product-card card-1 card-lift">
+          <img src="assets/images/sweet-pepper.jpg" alt="CRUNCHIX Sweet Pepper">
+          <span class="card-tag">{{ t.translate('flavor.sweet_pepper') }}</span>
+        </a>
+        <a href="#cheddar-title" class="product-card card-2 card-lift">
+          <img src="assets/images/cheddar.jpg" alt="CRUNCHIX Cheddar">
+          <span class="card-tag">{{ t.translate('flavor.cheddar') }}</span>
+        </a>
+        <a href="#hot-fire-title" class="product-card card-3 card-lift">
+          <img src="assets/images/hot-fire.jpg" alt="CRUNCHIX Hot Fire">
+          <span class="card-tag">{{ t.translate('flavor.hot_fire') }}</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- 2. Section Spirit (WHY) -->
+  <!-- 2. Spirit (WHY) — bg-ink-800 -->
   <section aria-labelledby="crunchix-spirit-title" class="spirit">
-    <div class="spirit-inner">
+    <div class="container spirit-inner">
       <div class="copy">
-        <span class="why">WHY</span>
+        <p class="v2-eyebrow amber">WHY CRUNCHIX</p>
         <h2 id="crunchix-spirit-title">
           <span>{{ t.translate('prod.spirit.title1') }}</span>
-          <span class="accent">
-            {{ t.translate('prod.spirit.title2') }} <span class="crunch">{{ t.translate('prod.spirit.title3') }}</span>
+          <span class="gx-amber">
+            {{ t.translate('prod.spirit.title2') }} {{ t.translate('prod.spirit.title3') }}
           </span>
         </h2>
         <p class="description">{{ t.translate('prod.spirit.desc') }}</p>
@@ -55,115 +72,137 @@
     </div>
   </section>
 
-  <!-- 3. Section Process (HOW) -->
+  <!-- 3. Process (HOW) — Dark Ground -->
   <section aria-labelledby="crunchix-process-title" class="process">
-    <div class="process-inner">
-      <header>
-        <span class="how">HOW</span>
-        <h2 id="crunchix-process-title">HOW WE CRUNCHIX</h2>
-        <p class="subtitle">{{ t.translate('prod.process.subtitle') }}</p>
-      </header>
+    <div class="container">
+      <p class="v2-eyebrow">HOW WE CRUNCHIX</p>
+      <h2 id="crunchix-process-title">HOW WE CRUNCHIX</h2>
+      <p class="subtitle">{{ t.translate('prod.process.subtitle') }}</p>
+
       <ol class="cards">
-        <li>
+        <li class="card-lift">
           <span aria-hidden="true" class="number">01</span>
-          <div>
-            <h3>{{ t.translate('prod.process.c1_title') }}</h3>
-            <p>{{ t.translate('prod.process.c1_desc') }}</p>
-          </div>
+          <h3>{{ t.translate('prod.process.c1_title') }}</h3>
+          <p>{{ t.translate('prod.process.c1_desc') }}</p>
         </li>
-        <li>
+        <li class="card-lift">
           <span aria-hidden="true" class="number">02</span>
-          <div>
-            <h3>{{ t.translate('prod.process.c2_title') }}</h3>
-            <p>{{ t.translate('prod.process.c2_desc') }}</p>
-          </div>
+          <h3>{{ t.translate('prod.process.c2_title') }}</h3>
+          <p>{{ t.translate('prod.process.c2_desc') }}</p>
         </li>
-        <li>
+        <li class="card-lift">
           <span aria-hidden="true" class="number">03</span>
-          <div>
-            <h3>{{ t.translate('prod.process.c3_title') }}</h3>
-            <p>{{ t.translate('prod.process.c3_desc') }}</p>
-          </div>
+          <h3>{{ t.translate('prod.process.c3_title') }}</h3>
+          <p>{{ t.translate('prod.process.c3_desc') }}</p>
         </li>
-        <li>
+        <li class="card-lift">
           <span aria-hidden="true" class="number">04</span>
-          <div>
-            <h3>CRUNCHIX</h3>
-            <p>{{ t.translate('prod.process.c4_desc') }}</p>
-          </div>
+          <h3>CRUNCHIX</h3>
+          <p>{{ t.translate('prod.process.c4_desc') }}</p>
         </li>
       </ol>
       <p class="signature">BAKED. CRUNCHY. BOLD.</p>
     </div>
   </section>
 
-  <!-- 4. Section Saveur Hot Fire -->
-  <section aria-labelledby="hot-fire-title" class="hot-fire">
-    <div class="hot-fire-inner">
+  <!-- 4. Saveur Hot Fire — Dark Accent Band -->
+  <section aria-labelledby="hot-fire-title" class="flavor-band hot-fire">
+    <div class="container flavor-inner">
       <div class="copy">
-        <h2 id="hot-fire-title">HOT FIRE</h2>
+        <div class="flavor-pills">
+          <span>{{ t.translate('prod.tag.baked') }}</span>
+          <span>{{ t.translate('prod.tag.vegan') }}</span>
+          <span>{{ t.translate('prod.tag.weight') }}</span>
+        </div>
+        <h2 id="hot-fire-title">HOT <span class="gx-amber">FIRE</span></h2>
         <p class="tagline">{{ t.translate('prod.hot.tagline') }}</p>
         <p class="description">{{ t.translate('prod.hot.desc') }}</p>
+        <a routerLink="/contact" class="btn-premium">
+          {{ t.translate('prod.cta_quote') }} <span aria-hidden="true" class="arrow">→</span>
+        </a>
       </div>
       <div class="product">
         <div class="showcase-img">
           <img src="assets/images/hot-fire.jpg" alt="CRUNCHIX Hot Fire" loading="lazy">
         </div>
-        <span aria-hidden="true" class="shadow"></span>
       </div>
     </div>
   </section>
 
-  <!-- 5. Section Saveur Sweet Pepper -->
-  <section aria-labelledby="sweet-pepper-title" class="sweet-pepper">
-    <div class="sweet-pepper-inner">
+  <!-- 5. Saveur Sweet Pepper — Cool Light Contrast Band (#F3F5F9) -->
+  <section aria-labelledby="sweet-pepper-title" class="flavor-band sweet-pepper">
+    <div class="container flavor-inner">
       <div class="copy">
+        <div class="flavor-pills light-pills">
+          <span>{{ t.translate('prod.tag.baked') }}</span>
+          <span>{{ t.translate('prod.tag.vegan') }}</span>
+          <span>{{ t.translate('prod.tag.weight') }}</span>
+        </div>
         <h2 id="sweet-pepper-title">SWEET PEPPER</h2>
         <p class="tagline">{{ t.translate('prod.sweet.tagline') }}</p>
         <p class="description">{{ t.translate('prod.sweet.desc') }}</p>
+        <a routerLink="/contact" class="btn-dark-cool">
+          {{ t.translate('prod.cta_quote') }} <span aria-hidden="true" class="arrow">→</span>
+        </a>
       </div>
       <div class="product">
-        <div class="showcase-img">
+        <div class="showcase-img light-shadow">
           <img src="assets/images/sweet-pepper.jpg" alt="CRUNCHIX Sweet Pepper" loading="lazy">
         </div>
-        <span aria-hidden="true" class="shadow"></span>
       </div>
     </div>
   </section>
 
-  <!-- 6. Section Saveur Cheddar -->
-  <section aria-labelledby="cheddar-title" class="cheddar">
-    <div class="cheddar-inner">
+  <!-- 6. Saveur Cheddar — Warm Sand Contrast Band (#F6F1E9) -->
+  <section aria-labelledby="cheddar-title" class="flavor-band cheddar">
+    <div class="container flavor-inner">
       <div class="copy">
+        <div class="flavor-pills sand-pills">
+          <span>{{ t.translate('prod.tag.baked') }}</span>
+          <span>{{ t.translate('prod.tag.vegan') }}</span>
+          <span>{{ t.translate('prod.tag.weight') }}</span>
+        </div>
         <h2 id="cheddar-title">CHEDDAR</h2>
         <p class="tagline">{{ t.translate('prod.cheddar.tagline') }}</p>
         <p class="description">{{ t.translate('prod.cheddar.desc') }}</p>
+        <a routerLink="/contact" class="btn-dark-sand">
+          {{ t.translate('prod.cta_quote') }} <span aria-hidden="true" class="arrow">→</span>
+        </a>
       </div>
       <div class="product">
-        <div class="showcase-img">
+        <div class="showcase-img sand-shadow">
           <img src="assets/images/cheddar.jpg" alt="CRUNCHIX Cheddar" loading="lazy">
         </div>
-        <span aria-hidden="true" class="shadow"></span>
       </div>
     </div>
   </section>
 
-  <!-- 7. Section Format Carton -->
+  <!-- 7. Format Carton — bg-ink-800 -->
   <section aria-labelledby="carton-title" class="carton">
-    <div class="carton-inner">
-      <header>
-        <span class="badge">{{ t.translate('prod.carton.badge') }}</span>
+    <div class="container carton-inner">
+      <div>
+        <p class="v2-eyebrow amber">{{ t.translate('prod.carton.badge') }}</p>
         <h2 id="carton-title">
           <span>{{ t.translate('prod.carton.title1') }}</span>
-          <span>{{ t.translate('prod.carton.title2') }}</span>
+          <span class="gx-amber">{{ t.translate('prod.carton.title2') }}</span>
         </h2>
-        <p>{{ t.translate('prod.carton.desc') }}</p>
-      </header>
+        <p class="carton-desc">{{ t.translate('prod.carton.desc') }}</p>
+
+        <div class="carton-products">
+          <div class="product-card">
+            <img src="assets/images/sweet-pepper.jpg" alt="CRUNCHIX Sweet Pepper" loading="lazy">
+          </div>
+          <div class="product-card">
+            <img src="assets/images/cheddar.jpg" alt="CRUNCHIX Cheddar" loading="lazy">
+          </div>
+          <div class="product-card">
+            <img src="assets/images/hot-fire.jpg" alt="CRUNCHIX Hot Fire" loading="lazy">
+          </div>
+        </div>
+      </div>
 
       <div aria-label="Conditionnement et poids net" class="panel">
-        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m20 3 15 8v19l-15 8-15-8V11L20 3Z M5 11l15 9 15-9 M20 20v18 M12 7l15 9v8"></path>
-        </svg>
+        <span class="panel-badge">FORMAT PRO B2B</span>
         <dl>
           <div>
             <dt>12 × 150 g</dt>
@@ -174,33 +213,50 @@
             <dd>{{ t.translate('prod.carton.weight') }}</dd>
           </div>
         </dl>
-      </div>
-
-      <div aria-label="Les trois saveurs CRUNCHIX" class="carton-products">
-        <div class="product-card">
-          <img src="assets/images/sweet-pepper.jpg" alt="CRUNCHIX Sweet Pepper" loading="lazy">
-        </div>
-        <div class="product-card">
-          <img src="assets/images/cheddar.jpg" alt="CRUNCHIX Cheddar" loading="lazy">
-        </div>
-        <div class="product-card">
-          <img src="assets/images/hot-fire.jpg" alt="CRUNCHIX Hot Fire" loading="lazy">
-        </div>
+        <a routerLink="/contact" class="btn-premium">{{ t.translate('prod.cta_quote') }} →</a>
       </div>
     </div>
   </section>
 
-  <!-- 8. Section Café L'Antico -->
+  <!-- 8. Café L'Antico 1909 Interactive — Ink-950 -->
   <section aria-labelledby="lantico-title" class="lantico">
-    <div class="lantico-inner">
+    <div class="container lantico-inner">
       <div class="copy">
-        <span class="lantico-badge">{{ t.translate('prod.lantico.badge') }}</span>
+        <p class="v2-eyebrow amber">{{ t.translate('prod.lantico.badge') }} · EST. 1909</p>
         <h2 id="lantico-title">
-          <span>L’ANTICO.</span>
-          <span class="gold-text">{{ t.translate('prod.lantico.title2') }}</span>
+          <span>CAFFÈ L’ANTICO.</span>
+          <span class="gx-amber">{{ t.translate('prod.lantico.title2') }}</span>
         </h2>
         <p class="tagline">{{ t.translate('prod.lantico.tagline') }}</p>
         <p class="description">{{ t.translate('prod.lantico.desc') }}</p>
+
+        <div class="lantico-tabs" role="tablist" aria-label="Gamme Caffè L'Antico">
+          <button
+            *ngFor="let item of lanticoVariants; let i = index"
+            type="button"
+            role="tab"
+            [attr.aria-selected]="selectedLanticoIndex === i"
+            [class.active]="selectedLanticoIndex === i"
+            (click)="selectLantico(i)"
+          >
+            {{ item.labelKey ? t.translate(item.labelKey) : item.label }}
+          </button>
+        </div>
+
+        <div class="lantico-active-card">
+          <div class="active-card-head">
+            <div>
+              <h3>{{ activeLantico.labelKey ? t.translate(activeLantico.labelKey) : activeLantico.label }}</h3>
+              <span class="active-sub">{{ activeLantico.subtitle }}</span>
+            </div>
+            <div *ngIf="activeLantico.intensity" class="intensity-badge">
+              <span>{{ t.translate('prod.lantico.intensity') }}</span>
+              <strong>{{ activeLantico.intensity }}/10</strong>
+            </div>
+          </div>
+          <p>{{ t.translate(activeLantico.descKey) }}</p>
+        </div>
+
         <dl class="lantico-specs">
           <div>
             <dt>100%</dt>
@@ -211,16 +267,30 @@
             <dd>{{ t.translate('prod.lantico.spec2') }}</dd>
           </div>
         </dl>
-        <div class="lantico-actions">
-          <a routerLink="/contact" class="button gold-btn">
-            {{ t.translate('prod.lantico.btn') }} <span aria-hidden="true" class="arrow">→</span>
-          </a>
-        </div>
+
+        <a routerLink="/contact" class="btn-premium">
+          {{ t.translate('prod.lantico.btn') }} <span aria-hidden="true" class="arrow">→</span>
+        </a>
       </div>
 
-      <div class="product">
+      <div class="lantico-media">
         <div class="lantico-showcase">
-          <img src="assets/images/lantico-caps-gold.jpg" alt="Capsules de café L'Antico Or" loading="lazy">
+          <img
+            [src]="activeLantico.image"
+            [alt]="'Caffè L’Antico ' + (activeLantico.labelKey ? t.translate(activeLantico.labelKey) : activeLantico.label)"
+            loading="lazy"
+          >
+        </div>
+        <div class="lantico-thumbs">
+          <button
+            *ngFor="let item of lanticoVariants; let i = index"
+            type="button"
+            [class.active]="selectedLanticoIndex === i"
+            (click)="selectLantico(i)"
+            [attr.aria-label]="item.label"
+          >
+            <img [src]="item.image" [alt]="item.label" loading="lazy">
+          </button>
         </div>
       </div>
     </div>

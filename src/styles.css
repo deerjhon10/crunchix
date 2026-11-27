@@ -1,89 +1,343 @@
 :root {
-  --ink: #171716;
-  --amdal-green: #113F21;
-  --amdal-green-hover: #0D321A;
-  --ochre: #c78a2d;
-  --canvas: #fbfbf8;
-  --muted: #777168;
-  --line: #ded3c4;
-  --container: 1388px;
+  /* SandVPN-inspired Ink & Ground Scale */
+  --ground-top: #1b2b4e;
+  --ground-mid: #1f2740;
+  --ground-end: #232c45;
+  --ink-950: #161e33;
+  --ink-900: #1e2740;
+  --ink-800: #223056;
+  --ink-700: #33406a;
+  --bezel-dark: #12151e;
+
+  /* Contrast Light Bands */
+  --band-cool: #f3f5f9;
+  --band-cool-ink: #1a1f2e;
+  --band-sand: #f6f1e9;
+  --band-sand-ink: #2a2118;
+  --band-sand-bronze: #b0793f;
+
+  /* Brand Accents */
+  --brand-blue: #5a7af0;
+  --brand-blue-alt: #6c8cff;
+  --brand-cyan: #22d3ee;
+  --brand-yellow: #fcd34d;
+  --brand-amber: #f59e0b;
+  --brand-green: #22c55e;
+
+  /* Text & Hairlines */
+  --text-primary: #ffffff;
+  --text-body: #f3f5fa;
+  --text-muted: rgba(255, 255, 255, 0.72);
+  --text-subtle: rgba(255, 255, 255, 0.55);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Typography */
+  --font-sans: 'Quicksand', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Layout */
+  --container: 1200px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-* { 
-  box-sizing: border-box; 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
   margin: 0;
-  color: var(--ink);
-  background: var(--canvas);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-body);
+  background: linear-gradient(180deg, var(--ground-top) 0%, var(--ground-mid) 60%, var(--ground-end) 100%);
+  background-attachment: fixed;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
-a { 
-  color: inherit; 
-  text-decoration: none; 
+[dir="rtl"] body {
+  font-family: 'Noto Sans Arabic', var(--font-sans);
 }
 
-button { 
-  font: inherit; 
-  cursor: pointer; 
-  border: none; 
-}
-
-a:focus-visible, button:focus-visible { 
-  outline: 3px solid var(--ochre); 
-  outline-offset: 5px; 
-}
-
-.container {
-  width: min(var(--container), 100% - 2 * clamp(24px, 6.65vw, 106px));
-  margin-inline: auto;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 48px;
-  padding: 22px 27px;
-  background: var(--amdal-green);
-  color: #fff;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
+a {
+  color: inherit;
   text-decoration: none;
 }
 
-.button:hover { 
-  background: var(--amdal-green-hover); 
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
 }
 
-.arrow { 
-  font-size: 28px; 
-  line-height: 1; 
-  font-weight: 400; 
+img {
+  max-width: 100%;
 }
 
-@media (max-width: 767px) { 
-  .container { 
-    width: calc(100% - 48px); 
-  } 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-blue-alt);
+  outline-offset: 3px;
 }
-/* عكس اتجاه الأسهم تلقائياً في اللغة العربية (RTL) */
+
+.container {
+  width: min(var(--container), 100% - 2 * clamp(16px, 4vw, 36px));
+  margin-inline: auto;
+}
+
+/* Global Ambient & Grid Layers (SandVPN Signature) */
+.sand-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(640px circle at 85% 12%, rgba(108, 140, 255, 0.2), transparent 65%),
+    radial-gradient(540px circle at 12% 82%, rgba(34, 211, 238, 0.12), transparent 65%),
+    radial-gradient(480px circle at 50% 95%, rgba(34, 197, 94, 0.05), transparent 65%);
+}
+
+.grid-strong {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
+}
+
+/* Signature Eyebrow (.v2-eyebrow) */
+.v2-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--brand-blue-alt);
+  margin: 0;
+}
+
+.v2-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-blue-alt);
+  box-shadow: 0 0 10px var(--brand-blue-alt);
+  flex-shrink: 0;
+}
+
+.v2-eyebrow::after {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(108, 140, 255, 0.7), transparent);
+  flex-shrink: 0;
+}
+
+.v2-eyebrow.amber {
+  color: var(--brand-amber);
+}
+.v2-eyebrow.amber::before {
+  background: var(--brand-amber);
+  box-shadow: 0 0 10px var(--brand-amber);
+}
+.v2-eyebrow.amber::after {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.7), transparent);
+}
+
+.v2-eyebrow.bronze {
+  color: var(--band-sand-bronze);
+}
+.v2-eyebrow.bronze::before {
+  background: var(--band-sand-bronze);
+  box-shadow: none;
+}
+.v2-eyebrow.bronze::after {
+  background: linear-gradient(90deg, rgba(176, 121, 63, 0.6), transparent);
+}
+
+/* Gradient Text Utilities */
+.gx-blue {
+  background: linear-gradient(115deg, #8ea7ff 0%, #6c8cff 55%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gx-amber {
+  background: linear-gradient(115deg, #fcd34d 0%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Signature Buttons (.btn-primary, .btn-premium, .btn-ghost) */
+.btn-primary,
+.btn-premium,
+.btn-ghost {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--brand-blue-alt) 0%, var(--brand-blue) 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 28px -10px rgba(108, 140, 255, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-primary::before,
+.btn-premium::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.35) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease-out);
+  pointer-events: none;
+}
+
+.btn-primary:hover::before {
+  transform: translateX(120%);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -8px rgba(34, 211, 238, 0.5), 0 0 0 1px rgba(34, 211, 238, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-premium {
+  background: linear-gradient(135deg, var(--brand-yellow) 0%, var(--brand-amber) 100%);
+  color: var(--band-cool-ink);
+  box-shadow: 0 10px 28px -10px rgba(245, 158, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-premium::before {
+  animation: btnShine 4.5s ease-in-out infinite;
+}
+
+.btn-premium:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px -8px rgba(245, 158, 11, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(108, 140, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-ghost.amber-tint {
+  color: var(--brand-amber);
+  border-color: rgba(245, 158, 11, 0.28);
+  background: rgba(245, 158, 11, 0.06);
+}
+
+.btn-ghost.amber-tint:hover {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+/* Card Lift Utility */
+.card-lift {
+  transition: transform 0.28s var(--ease-out), border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  border-color: rgba(108, 140, 255, 0.34);
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.7);
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.25s var(--ease-out);
+}
+
+a:hover .arrow,
+button:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* Keyframes */
+@keyframes btnShine {
+  0%, 62% { transform: translateX(-120%); }
+  85%, 100% { transform: translateX(120%); }
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes auroraSpin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* RTL Support */
 [dir="rtl"] .arrow,
 [dir="rtl"] .direction {
   display: inline-block;
   transform: scaleX(-1);
 }
-/* منع التمرير الأفقي على الهواتف */
-html, body {
-  overflow-x: hidden;
-  max-width: 100%;
-}
 
-/* إبقاء أرقام الهواتف والرموز الدولية بترتيب صحيح (LTR) داخل النسخة العربية */
 [dir="rtl"] .phone,
 [dir="rtl"] input[type="tel"],
 [dir="rtl"] .meta {

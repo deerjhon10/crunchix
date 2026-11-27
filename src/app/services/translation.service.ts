@@ -70,6 +70,26 @@ export class TranslationService {
       en: 'Privacy policy',
       ar: 'الخصوصية'
     },
+    'footer.brands': {
+      fr: 'NOS MARQUES',
+      en: 'OUR BRANDS',
+      ar: 'علاماتنا التجارية'
+    },
+    'footer.crunchix_link': {
+      fr: 'CRUNCHIX — Snacks cuits au four',
+      en: 'CRUNCHIX — Oven-baked snacks',
+      ar: 'CRUNCHIX — مقرمشات مخبوزة'
+    },
+    'footer.lantico_link': {
+      fr: 'CAFFÈ L’ANTICO 1909 — Espresso',
+      en: 'CAFFÈ L’ANTICO 1909 — Espresso',
+      ar: 'CAFFÈ L’ANTICO 1909 — إسبريسو'
+    },
+    'footer.location': {
+      fr: 'Île-de-France, France',
+      en: 'Île-de-France, France',
+      ar: 'إيل دو فرانس، فرنسا'
+    },
 
     // --- PAGE ACCUEIL (HOME) ---
     'home.hero.eyebrow': {
@@ -101,6 +121,36 @@ export class TranslationService {
       fr: 'Une offre claire. Une relation durable.',
       en: 'A clear offer. A lasting relationship.',
       ar: 'عرض واضح. علاقة مستدامة.'
+    },
+    'home.hero.catalog_btn': {
+      fr: 'Découvrir le catalogue',
+      en: 'Explore catalog',
+      ar: 'استكشف الكتالوج'
+    },
+    'home.hero.badge_vegan': {
+      fr: '100% Vegan · Cuit au four',
+      en: '100% Vegan · Oven-baked',
+      ar: 'نباتي 100% · مخبوز بالفرن'
+    },
+    'home.lantico.eyebrow': {
+      fr: 'GAMME ESPRESSO ITALIEN',
+      en: 'ITALIAN ESPRESSO RANGE',
+      ar: 'تشكيلة الإسبريسو الإيطالي'
+    },
+    'home.lantico.title': {
+      fr: 'L’Antico 1909, l’art du café italien.',
+      en: 'L’Antico 1909, the art of Italian coffee.',
+      ar: 'L’Antico 1909، فن القهوة الإيطالية.'
+    },
+    'home.lantico.desc': {
+      fr: 'Capsules compatibles Nespresso® (Red, Gold, Orange) et café en grains 1 kg. Une torréfaction historique depuis 1909 distribuée par AMDAL FOOD.',
+      en: 'Nespresso® compatible capsules (Red, Gold, Orange) and 1 kg whole beans. Historic roasting since 1909 distributed by AMDAL FOOD.',
+      ar: 'كبسولات متوافقة مع Nespresso® (Red وGold وOrange) وحبوب قهوة 1 كغ. تحميص تاريخي منذ 1909 توزعه AMDAL FOOD.'
+    },
+    'home.lantico.cta': {
+      fr: 'Voir la gamme café',
+      en: 'View coffee range',
+      ar: 'اكتشف تشكيلة القهوة'
     },
     'home.showcase.eyebrow': {
       fr: 'Notre marque propre',
@@ -543,6 +593,98 @@ export class TranslationService {
     'prod.lantico.spec1': { fr: 'ARÔME INTENSE', en: 'INTENSE AROMA', ar: 'نكهة قوية' },
     'prod.lantico.spec2': { fr: 'CONDITIONNEMENT ADAPTÉ', en: 'TAILORED PACKAGING', ar: 'تعبئة ملائمة' },
     'prod.lantico.btn': { fr: 'Référencer L’Antico', en: 'List L’Antico', ar: 'إدراج قهوة L’Antico' },
+    'prod.lantico.intensity': { fr: 'Intensité', en: 'Intensity', ar: 'الحدة' },
+    'prod.lantico.var_all': { fr: 'Gamme complète', en: 'Full range', ar: 'التشكيلة الكاملة' },
+    'prod.lantico.var_all_desc': {
+      fr: 'Les trois capsules phares Red Premium, Gold Exclusive et Orange Arabica réunies pour vos rayons et CHR.',
+      en: 'The three flagship Red Premium, Gold Exclusive, and Orange Arabica capsules for retail and HoReCa.',
+      ar: 'الكبسولات الثلاث الرائدة Red Premium وGold Exclusive وOrange Arabica لمتاجركم والمقاهي.'
+    },
+    'prod.lantico.var_red_desc': {
+      fr: 'Un espresso corsé à la crème veloutée, aux notes de cacao noir et de torréfaction intense.',
+      en: 'A full-bodied espresso with velvety crema, dark cocoa notes, and intense roasting.',
+      ar: 'إسبريسو قوي برغوة مخملية ونكهات الكاكاو الداكن والتحميص المكثف.'
+    },
+    'prod.lantico.var_gold_desc': {
+      fr: 'L’équilibre parfait entre finesse aromatique et rondeur, idéal pour une dégustation quotidienne d’exception.',
+      en: 'The perfect balance between aromatic finesse and smoothness for an exceptional daily espresso.',
+      ar: 'توازن مثالي بين الرقة العطرية والنعومة لتجربة إسبريسو استثنائية يومياً.'
+    },
+    'prod.lantico.var_orange_desc': {
+      fr: '100% Arabica sélectionné pour sa douceur florale, son acidité fine et sa finale délicate.',
+      en: '100% Arabica selected for its floral sweetness, fine acidity, and delicate finish.',
+      ar: 'أرابيكا 100% مختارة لنعومتها الزهرية ونهايتها العطرية اللطيفة.'
+    },
+    'prod.lantico.var_beans': { fr: 'Grains Gold 1 kg', en: 'Gold Beans 1 kg', ar: 'حبوب Gold 1 كغ' },
+    'prod.lantico.var_beans_desc': {
+      fr: 'Format professionnel 1000 g en grains pour machines espresso, hôtels, restaurants et bureaux.',
+      en: 'Professional 1000 g whole bean pack for espresso machines, hotels, restaurants, and offices.',
+      ar: 'عبوة احترافية 1000 غ من الحبوب الكاملة لآلات الإسبريسو والفنادق والمطاعم والمكاتب.'
+    },
+    'prod.tag.baked': { fr: 'Cuit au four', en: 'Oven-baked', ar: 'مخبوز في الفرن' },
+    'prod.tag.vegan': { fr: 'Vegan', en: 'Vegan', ar: 'نباتي' },
+    'prod.tag.weight': { fr: '150 g net', en: '150 g net', ar: '150 غ صافي' },
+    'prod.cta_quote': { fr: 'Demander un tarif pro', en: 'Request B2B pricing', ar: 'طلب تسعيرة مهنية' },
+    'nav.promo': {
+      fr: 'Offre B2B · Découvrez CRUNCHIX & Caffè L’Antico 1909 pour vos rayons →',
+      en: 'B2B Offer · Discover CRUNCHIX & Caffè L’Antico 1909 for your shelves →',
+      ar: 'عرض مهني · اكتشفوا CRUNCHIX و Caffè L’Antico 1909 لرفوف متاجركم →'
+    },
+    'home.hero.pill': {
+      fr: 'LA GAMME ALIMENTAIRE B2B · FRANCE & EXPORT',
+      en: 'THE B2B FOOD SUITE · FRANCE & EXPORT',
+      ar: 'مجموعة المنتجات الغذائية B2B · فرنسا والتصدير'
+    },
+    'home.hero.check1': { fr: 'Format carton 12 × 150 g', en: '12 × 150 g carton format', ar: 'كرتون 12 × 150 غ' },
+    'home.hero.check2': { fr: 'Maïs cuit au four', en: 'Oven-baked corn', ar: 'ذرة مخبوزة في الفرن' },
+    'home.hero.check3': { fr: 'Distribution directe B2B', en: 'Direct B2B distribution', ar: 'توزيع مباشر B2B' },
+    'home.marquee.label': {
+      fr: 'PRÉSENTS EN FRANCE & SUR LES MARCHÉS INTERNATIONAUX',
+      en: 'DISTRIBUTED IN FRANCE & INTERNATIONAL MARKETS',
+      ar: 'حضور في فرنسا والأسواق الدولية'
+    },
+    'home.faq.eyebrow': { fr: 'FAQ', en: 'FAQ', ar: 'الأسئلة الشائعة' },
+    'home.faq.title': { fr: 'Vos questions, nos réponses.', en: 'Questions, answered.', ar: 'أسئلتكم، وإجاباتنا.' },
+    'home.faq.q1': {
+      fr: 'Quel est le conditionnement des snacks CRUNCHIX ?',
+      en: 'What is the packaging format for CRUNCHIX snacks?',
+      ar: 'ما هو تغليف وتعبئة مقرمشات CRUNCHIX؟'
+    },
+    'home.faq.a1': {
+      fr: 'Chaque carton contient 12 sachets de 150 g (soit 1,8 kg net par carton), disponible en trois saveurs : Sweet Pepper, Cheddar et Hot Fire.',
+      en: 'Each carton contains 12 bags of 150 g (1.8 kg net weight per carton), available in three flavors: Sweet Pepper, Cheddar, and Hot Fire.',
+      ar: 'يحتوي كل كرتون على 12 كيساً بوزن 150 غ (1.8 كغ صافي للكرتون)، متوفرة بثلاث نكهات: الفلفل الحلو، الشيدر والفلفل الحار.'
+    },
+    'home.faq.q2': {
+      fr: 'Quelles références propose la gamme Caffè L’Antico 1909 ?',
+      en: 'Which references are available in the Caffè L’Antico 1909 range?',
+      ar: 'ما هي الأصناف المتوفرة في تشكيلة قهوة Caffè L’Antico 1909؟'
+    },
+    'home.faq.a2': {
+      fr: 'Nous distribuons les capsules compatibles Nespresso® (Red Premium intensité 9, Gold Exclusive intensité 7, Orange Arabica 100% intensité 5) ainsi que le format professionnel en grains Gold Edition 1000 g.',
+      en: 'We distribute Nespresso® compatible capsules (Red Premium intensity 9, Gold Exclusive intensity 7, Orange 100% Arabica intensity 5) as well as the 1000 g Gold Edition whole beans format.',
+      ar: 'نوزع كبسولات متوافقة مع Nespresso® (Red Premium حدة 9، Gold Exclusive حدة 7، Orange أرابيكا 100% حدة 5) بالإضافة إلى حبوب القهوة 1000 غ.'
+    },
+    'home.faq.q3': {
+      fr: 'Quels types de partenaires accompagne AMDAL FOOD ?',
+      en: 'Which types of partners does AMDAL FOOD work with?',
+      ar: 'من هم الشركاء الذين تواكبهم AMDAL FOOD؟'
+    },
+    'home.faq.a3': {
+      fr: 'Nous collaborons avec les centrales d’achat, enseignes, distributeurs, grossistes, détaillants et franchisés en Île-de-France, partout en France et à l’export.',
+      en: 'We partner with buying groups, retail chains, distributors, wholesalers, retailers, and franchisees across France and internationally.',
+      ar: 'نتعاون مع مراكز الشراء، المتاجر الكبرى، الموزعين، تجار الجملة والتجزئة وأصحاب الامتياز في فرنسا ودولياً.'
+    },
+    'home.faq.q4': {
+      fr: 'Comment obtenir vos conditions tarifaires et fiches techniques ?',
+      en: 'How can I request pricing terms and product sheets?',
+      ar: 'كيف يمكنني الحصول على الأسعار والبطاقات التقنية؟'
+    },
+    'home.faq.a4': {
+      fr: 'Rendez-vous sur notre page Contact pour nous présenter votre activité et votre pays. Notre équipe commerciale vous répond rapidement par e-mail ou WhatsApp.',
+      en: 'Visit our Contact page to share your business activity and country. Our sales team responds quickly via email or WhatsApp.',
+      ar: 'تفضلوا بزيارة صفحة الاتصال لتقديم نشاطكم وبلدكم، وسيتواصل معكم فريقنا التجاري بسرعة عبر البريد الإلكتروني أو واتساب.'
+    },
 
     // --- PAGE CONTACT ---
     'contact.breadcrumb': { fr: 'Accueil', en: 'Home', ar: 'الرئيسية' },
