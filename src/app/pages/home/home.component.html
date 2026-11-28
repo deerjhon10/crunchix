@@ -1,422 +1,101 @@
 <app-nav-bar></app-nav-bar>
 
-<!-- 1. Hero Section (SandVPN Dark Navy + Floating Mockup & Orbitals) -->
-<section aria-labelledby="hero-title" class="hero-wrap">
-  <div class="grid-strong" aria-hidden="true"></div>
-  <div class="container hero">
-    <div class="hero-left animate-fade-up">
-      <div class="hero-pill">
-        <span>{{ t.translate('home.hero.pill') }}</span>
-      </div>
+<main class="page-white">
+  <!-- B. Bannière Principale : SITE EN CONSTRUCTION -->
+  <section aria-labelledby="uc-heading" class="uc-banner">
+    <div class="container uc-inner">
+      <span class="uc-badge">
+        <span class="uc-dot" aria-hidden="true"></span>
+        {{ t.translate('uc.badge') }}
+      </span>
 
-      <h1 id="hero-title">
-        <span>{{ t.translate('home.hero.title1') }} {{ t.translate('home.hero.title2') }}</span>
-        <span class="gx-blue">{{ t.translate('home.hero.title3') }}</span>
+      <h1 id="uc-heading">
+        {{ t.translate('uc.title1') }}
+        <span class="accent-gold">{{ t.translate('uc.title2') }}</span>
       </h1>
+      <p class="uc-subtitle">{{ t.translate('uc.subtitle') }}</p>
+      <p class="uc-reassure">{{ t.translate('uc.reassure') }}</p>
 
-      <p class="hero-desc">{{ t.translate('home.hero.b2b_headline') }}</p>
-
-      <div class="hero-actions">
-        <a routerLink="/products" class="btn-primary">
-          {{ t.translate('home.hero.catalog_btn') }}
-          <span aria-hidden="true" class="arrow">→</span>
+      <div class="uc-actions">
+        <a routerLink="/contact" class="btn-forest">
+          {{ t.translate('uc.cta_contact') }} <span aria-hidden="true">→</span>
         </a>
-        <a routerLink="/contact" class="btn-ghost amber-tint">
-          <span aria-hidden="true">★</span>
-          {{ t.translate('home.hero.quote_btn') }}
+        <a href="#qui-sommes-nous" class="btn-gold-outline">
+          {{ t.translate('uc.cta_about') }}
         </a>
-      </div>
-
-      <ul class="trust-checks">
-        <li><span class="chk" aria-hidden="true">✓</span> 100% Vegan &amp; Baked</li>
-        <li><span class="chk" aria-hidden="true">✓</span> ISO 22000 &amp; HACCP</li>
-        <li><span class="chk" aria-hidden="true">✓</span> GS1 / EAN-13 · INCO</li>
-      </ul>
-
-      <div class="suite-pills" role="tablist" aria-label="Sélection rapide produit">
-        <button
-          *ngFor="let slide of heroSlides; let i = index"
-          type="button"
-          role="tab"
-          [attr.aria-selected]="selectedSlideIndex === i"
-          [class.active]="selectedSlideIndex === i"
-          (click)="selectSlide(i)"
-        >
-          {{ t.translate(slide.labelKey) }}
-        </button>
       </div>
     </div>
+  </section>
 
-    <div class="hero-right animate-fade-up">
-      <div class="orbital-ring ring-outer" aria-hidden="true"></div>
-      <div class="orbital-ring ring-inner" aria-hidden="true"></div>
-
-      <span class="orbit-node node-1" aria-hidden="true">12 × 150 G</span>
-      <span class="orbit-node node-2" aria-hidden="true">{{ t.translate('home.device.corn') }}</span>
-      <span class="orbit-node node-3" aria-hidden="true">EST. 1909</span>
-
-      <article class="device-frame" aria-label="AMDAL FOOD">
-        <div class="device-screen">
-          <div class="device-top">
-            <div class="device-status">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span>{{ activeSlide.brand }}</span>
-            </div>
-            <span class="tier-chip">{{ activeSlide.badge }}</span>
-          </div>
-
-          <div class="device-visual">
-            <img [src]="activeSlide.image" [alt]="activeSlide.brand + ' ' + t.translate(activeSlide.labelKey)">
-          </div>
-
-          <div class="device-metrics">
-            <div>
-              <small>{{ t.translate('home.device.format') }}</small>
-              <strong>{{ activeSlide.metricA }}</strong>
-            </div>
-            <div>
-              <small>{{ t.translate('home.device.logistics') }}</small>
-              <strong>{{ t.translate(activeSlide.metricBKey) }}</strong>
-            </div>
-          </div>
-
-          <a routerLink="/products" class="device-cta">
-            {{ t.translate('home.offer.discover_btn') }} →
-          </a>
+  <!-- C. Onglet 1 : À propos de nous -->
+  <section id="qui-sommes-nous" aria-labelledby="about-heading" class="about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-copy">
+          <p class="eyebrow-mono">{{ t.translate('about.eyebrow') }}</p>
+          <h2 id="about-heading">
+            {{ t.translate('about.title1') }}
+            <span class="accent-gold">{{ t.translate('about.title2') }}</span>
+          </h2>
+          <p class="about-lead">{{ t.translate('about.lead') }}</p>
+          <p class="about-body">{{ t.translate('about.body') }}</p>
         </div>
-      </article>
+
+        <dl class="meta-cards">
+          <div class="meta-card">
+            <dt>{{ t.translate('about.meta.hq_label') }}</dt>
+            <dd>{{ t.translate('about.meta.hq_val') }}</dd>
+          </div>
+          <div class="meta-card">
+            <dt>{{ t.translate('about.meta.scope_label') }}</dt>
+            <dd>{{ t.translate('about.meta.scope_val') }}</dd>
+          </div>
+          <div class="meta-card">
+            <dt>{{ t.translate('about.meta.model_label') }}</dt>
+            <dd>{{ t.translate('about.meta.model_val') }}</dd>
+          </div>
+        </dl>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- 2. Infinite Horizontal Marquee -->
-<section class="marquee-section" aria-label="Markets & Partners">
-  <p class="marquee-label">{{ t.translate('home.marquee.label') }}</p>
-  <div class="marquee">
-    <div class="marquee-track">
-      <span class="marquee-pill" *ngFor="let key of marqueeKeys">{{ t.translate(key) }}</span>
-      <span class="marquee-pill" *ngFor="let key of marqueeKeys" aria-hidden="true">{{ t.translate(key) }}</span>
+  <!-- Nos Piliers & Services -->
+  <section aria-labelledby="pillars-heading" class="pillars-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow-mono">{{ t.translate('about.pillars.eyebrow') }}</p>
+          <h2 id="pillars-heading">
+            {{ t.translate('about.pillars.t1') }}
+            <span class="accent-gold">{{ t.translate('about.pillars.t2') }}</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card" *ngFor="let p of pillars">
+          <span class="pillar-tag">{{ t.translate(p.tagKey) }}</span>
+          <h3>{{ t.translate(p.titleKey) }}</h3>
+          <p>{{ t.translate(p.descKey) }}</p>
+        </article>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- 3. Bandeau Chiffres & Engagements Clés (4 cartes visuelles) -->
-<section class="stats-strip" aria-label="Key Commitments">
-  <div class="container kpi-grid">
-    <article class="kpi-card card-lift">
-      <span class="kpi-code">{{ t.translate('home.kpi.1.tag') }}</span>
-      <h3>{{ t.translate('home.kpi.1.title') }}</h3>
-      <p>{{ t.translate('home.kpi.1.desc') }}</p>
-    </article>
-    <article class="kpi-card card-lift">
-      <span class="kpi-code">{{ t.translate('home.kpi.2.tag') }}</span>
-      <h3>{{ t.translate('home.kpi.2.title') }}</h3>
-      <p>{{ t.translate('home.kpi.2.desc') }}</p>
-    </article>
-    <article class="kpi-card card-lift">
-      <span class="kpi-code">{{ t.translate('home.kpi.3.tag') }}</span>
-      <h3>{{ t.translate('home.kpi.3.title') }}</h3>
-      <p>{{ t.translate('home.kpi.3.desc') }}</p>
-    </article>
-    <article class="kpi-card card-lift">
-      <span class="kpi-code">{{ t.translate('home.kpi.4.tag') }}</span>
-      <h3>{{ t.translate('home.kpi.4.title') }}</h3>
-      <p>{{ t.translate('home.kpi.4.desc') }}</p>
-    </article>
-  </div>
-</section>
-
-<!-- 3b. Aperçu de nos Marques & Produits (composant product-grid) -->
-<section aria-labelledby="brands-overview-title" class="brands-overview">
-  <div class="container">
-    <div class="brands-head">
+  <!-- Partenaires & Circuits B2B -->
+  <section aria-labelledby="circuits-heading" class="circuits-section">
+    <div class="container circuits-box">
       <div>
-        <p class="v2-eyebrow">{{ t.translate('home.offer.eyebrow') }}</p>
-        <h2 id="brands-overview-title" class="section-h2">
-          CRUNCHIX &amp; <span class="gx-amber">Caffè L’Antico 1909</span>
-        </h2>
-      </div>
-      <div class="brands-links">
-        <a routerLink="/services" class="btn-ghost">{{ t.translate('nav.services') }}</a>
-        <a routerLink="/qualite-conformite" class="btn-ghost">{{ t.translate('nav.quality') }}</a>
-      </div>
-    </div>
-    <app-product-grid [showLantico]="true"></app-product-grid>
-  </div>
-</section>
-
-<!-- 4. Interactive Features Switcher (Dark Ground) -->
-<section aria-labelledby="partner-offer-title" class="features-section">
-  <div class="container">
-    <p class="v2-eyebrow">{{ t.translate('home.partner.eyebrow') }}</p>
-    <h2 id="partner-offer-title" class="section-h2">
-      {{ t.translate('home.partner.title1') }}
-      <span class="gx-blue">{{ t.translate('home.partner.title2') }}</span>
-    </h2>
-    <p class="section-sub">{{ t.translate('home.partner.summary') }}</p>
-
-    <div class="switcher-grid">
-      <div class="switcher-tabs" role="tablist">
-        <button
-          *ngFor="let tab of featureTabs; let i = index"
-          type="button"
-          role="tab"
-          class="switch-tab"
-          [class.active]="selectedTabIndex === i"
-          (click)="selectTab(i)"
-        >
-          <div class="tab-head">
-            <span class="tab-code">{{ tab.code }}</span>
-            <h3>{{ t.translate(tab.titleKey) }} {{ t.translate(tab.subtitleKey) }}</h3>
-          </div>
-          <p>{{ t.translate(tab.descKey) }}</p>
-          <span class="tab-progress" aria-hidden="true"></span>
-        </button>
-      </div>
-
-      <div class="switcher-preview">
-        <div class="preview-header">
-          <span class="preview-badge">{{ activeTab.badge }}</span>
-          <span class="preview-code">AMDAL // {{ activeTab.code }}</span>
-        </div>
-        <div class="preview-img">
-          <img [src]="activeTab.image" [alt]="activeTab.badge" loading="lazy">
-        </div>
-        <div class="preview-foot">
-          <div>
-            <strong>{{ t.translate(activeTab.titleKey) }} {{ t.translate(activeTab.subtitleKey) }}</strong>
-            <p>{{ t.translate(activeTab.descKey) }}</p>
-          </div>
-          <a routerLink="/contact" class="btn-primary">{{ t.translate('nav.partner') }}</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. Bento Grid: Distribution & Accompagnement (bg-ink-800) -->
-<section aria-labelledby="distribution-title" class="bento-section">
-  <div class="container">
-    <p class="v2-eyebrow">{{ t.translate('home.dist.eyebrow') }}</p>
-    <h2 id="distribution-title" class="section-h2">
-      {{ t.translate('home.dist.title1') }}
-      <span class="gx-blue">{{ t.translate('home.dist.title2') }}</span>
-    </h2>
-    <p class="section-sub">{{ t.translate('home.dist.summary') }}</p>
-
-    <div class="bento-grid">
-      <article class="bento-core">
-        <span class="core-badge">{{ t.translate('home.offer.panel_eyebrow') }}</span>
-        <h3>CRUNCHIX · {{ t.translate('home.showcase.subtitle') }}</h3>
-        <p>{{ t.translate('home.offer.details_desc') }}</p>
-
-        <div class="core-trio">
-          <img src="assets/images/sweet-pepper.jpg" alt="CRUNCHIX Sweet Pepper" loading="lazy">
-          <img src="assets/images/cheddar.jpg" alt="CRUNCHIX Cheddar" loading="lazy">
-          <img src="assets/images/hot-fire.jpg" alt="CRUNCHIX Hot Fire" loading="lazy">
-        </div>
-
-        <ul class="core-specs">
-          <li><span class="chk" aria-hidden="true">✓</span> 12 {{ t.translate('home.offer.packs') }}</li>
-          <li><span class="chk" aria-hidden="true">✓</span> 1,8 kg {{ t.translate('home.offer.per_carton') }}</li>
+        <h2 id="circuits-heading">{{ t.translate('about.circuits.title') }}</h2>
+        <ul class="circuits-list">
+          <li *ngFor="let key of circuits">{{ t.translate(key) }}</li>
         </ul>
-      </article>
-
-      <div class="bento-steps">
-        <article class="step-card card-lift">
-          <span class="step-tag">01</span>
-          <h3>{{ t.translate('home.step1.title') }}</h3>
-          <p>{{ t.translate('home.step1.desc') }}</p>
-        </article>
-        <article class="step-card card-lift">
-          <span class="step-tag">02</span>
-          <h3>{{ t.translate('home.step2.title') }}</h3>
-          <p>{{ t.translate('home.step2.desc') }}</p>
-        </article>
-        <article class="step-card card-lift">
-          <span class="step-tag">03</span>
-          <h3>{{ t.translate('home.step3.title') }}</h3>
-          <p>{{ t.translate('home.step3.desc') }}</p>
-        </article>
-        <article class="step-card card-lift">
-          <span class="step-tag">04</span>
-          <h3>{{ t.translate('home.step4.title') }}</h3>
-          <p>{{ t.translate('home.step4.desc') }}</p>
-        </article>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- 6. CRUNCHIX Showcase Band (Harmonized Dark Navy) -->
-<section aria-labelledby="offer-title" class="cool-band">
-  <div class="container cool-grid">
-    <div class="cool-copy">
-      <p class="v2-eyebrow">{{ t.translate('home.offer.eyebrow') }}</p>
-      <h2 id="offer-title">{{ t.translate('home.offer.title') }}</h2>
-      <p class="cool-desc">{{ t.translate('home.offer.subtitle') }}</p>
-
-      <ul class="cool-list">
-        <li><span class="cool-chk" aria-hidden="true">✓</span> {{ t.translate('flavor.sweet_pepper') }} — {{ t.translate('prod.sweet.tagline') }}</li>
-        <li><span class="cool-chk" aria-hidden="true">✓</span> {{ t.translate('flavor.cheddar') }} — {{ t.translate('prod.cheddar.tagline') }}</li>
-        <li><span class="cool-chk" aria-hidden="true">✓</span> {{ t.translate('flavor.hot_fire') }} — {{ t.translate('prod.hot.tagline') }}</li>
-      </ul>
-
-      <a routerLink="/products" class="btn-primary">
-        {{ t.translate('home.offer.discover_btn') }} <span aria-hidden="true" class="arrow">→</span>
+      <a routerLink="/contact" class="btn-forest">
+        {{ t.translate('nav.contact') }} <span aria-hidden="true">→</span>
       </a>
     </div>
-
-    <div class="cool-visual">
-      <div class="tilted-showcase">
-        <div class="tilted-bar">
-          <span>MADE IN FRANCE</span>
-          <span>12 × 150 G</span>
-        </div>
-        <div class="tilted-cards">
-          <img src="assets/images/sweet-pepper.jpg" alt="CRUNCHIX Sweet Pepper" loading="lazy">
-          <img src="assets/images/cheddar.jpg" alt="CRUNCHIX Cheddar" loading="lazy">
-          <img src="assets/images/hot-fire.jpg" alt="CRUNCHIX Hot Fire" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. CAFFÈ L'ANTICO 1909 Showcase Band (Harmonized Ink-800) -->
-<section aria-labelledby="lantico-home-title" class="sand-band">
-  <div class="container sand-grid">
-    <div class="sand-visual">
-      <div class="sand-window">
-        <span class="sand-pill">EST. 1909 · ITALIE</span>
-        <div class="sand-photos">
-          <img src="assets/images/lantico-caps.jpg" alt="Capsules Caffè L'Antico" loading="lazy">
-          <img src="assets/images/lantico-grains-gold.jpg" alt="Grains Caffè L'Antico Gold Edition" loading="lazy">
-        </div>
-      </div>
-    </div>
-
-    <div class="sand-copy">
-      <p class="v2-eyebrow amber">{{ t.translate('home.lantico.eyebrow') }}</p>
-      <h2 id="lantico-home-title">{{ t.translate('home.lantico.title') }}</h2>
-      <p class="sand-desc">{{ t.translate('home.lantico.desc') }}</p>
-
-      <ul class="sand-list">
-        <li><span class="sand-chk" aria-hidden="true">✓</span> {{ t.translate('home.lantico.b1') }}</li>
-        <li><span class="sand-chk" aria-hidden="true">✓</span> {{ t.translate('home.lantico.b2') }}</li>
-        <li><span class="sand-chk" aria-hidden="true">✓</span> {{ t.translate('home.lantico.b3') }}</li>
-      </ul>
-
-      <p class="sand-mono">{{ t.translate('home.lantico.mono') }}</p>
-
-      <a routerLink="/products" fragment="lantico-title" class="btn-premium">
-        {{ t.translate('home.lantico.cta') }} <span aria-hidden="true" class="arrow">→</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- 8. B2B Partners Strip (Dark Ground) -->
-<section class="actors-section" aria-labelledby="b2b-actors-title">
-  <div class="container">
-    <div class="actors-head">
-      <h2 id="b2b-actors-title">{{ t.translate('home.b2b.title1') }} <span class="gx-blue">{{ t.translate('home.b2b.title2') }}</span></h2>
-      <p>{{ t.translate('home.b2b.desc') }}</p>
-    </div>
-    <ul class="actors-row">
-      <li class="actor-tile card-lift">{{ t.translate('home.actor1') }}</li>
-      <li class="actor-tile card-lift">{{ t.translate('home.actor2') }}</li>
-      <li class="actor-tile card-lift">{{ t.translate('home.actor3') }}</li>
-      <li class="actor-tile card-lift">{{ t.translate('home.actor4') }}</li>
-      <li class="actor-tile card-lift">{{ t.translate('home.actor5') }}</li>
-      <li class="actor-tile card-lift">{{ t.translate('home.actor6') }}</li>
-    </ul>
-  </div>
-</section>
-
-<!-- 9. International & B2B Formats Strip -->
-<section aria-labelledby="international-title" class="markets-band">
-  <div class="container">
-    <p class="v2-eyebrow amber">{{ t.translate('home.int.eyebrow') }}</p>
-    <h2 id="international-title" class="section-h2">
-      {{ t.translate('home.int.title1') }}
-      <span class="gx-amber">{{ t.translate('home.int.title2') }}</span>
-    </h2>
-    <p class="section-sub">{{ t.translate('home.int.desc') }}</p>
-
-    <div class="market-cards">
-      <article class="market-card">
-        <span class="market-tag">FRANCE</span>
-        <h3>{{ t.translate('home.int.fr_title') }}</h3>
-        <p>{{ t.translate('home.int.m1_desc') }}</p>
-      </article>
-
-      <article class="market-card best-card">
-        <span class="best-badge">{{ t.translate('prod.carton.pro_badge') }}</span>
-        <h3>12 × 150 g · 1,8 kg</h3>
-        <p>{{ t.translate('home.offer.details_desc') }}</p>
-        <a routerLink="/contact" class="btn-premium">{{ t.translate('nav.partner') }} →</a>
-      </article>
-
-      <article class="market-card">
-        <span class="market-tag">EXPORT</span>
-        <h3>{{ t.translate('home.int.m2_title') }}</h3>
-        <p>{{ t.translate('home.int.m2_desc') }}</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- 10. FAQ Accordion (Dark Ground) -->
-<section aria-labelledby="faq-title" class="faq-section">
-  <div class="container faq-wrap">
-    <p class="v2-eyebrow">{{ t.translate('home.faq.eyebrow') }}</p>
-    <h2 id="faq-title" class="section-h2">{{ t.translate('home.faq.title') }}</h2>
-
-    <div class="faq-list">
-      <div class="faq-item" *ngFor="let item of faqs; let i = index" [class.open]="openFaqIndex === i">
-        <button type="button" class="faq-trigger" (click)="toggleFaq(i)" [attr.aria-expanded]="openFaqIndex === i">
-          <span>{{ t.translate(item.q) }}</span>
-          <span class="faq-chev" aria-hidden="true">{{ openFaqIndex === i ? '−' : '+' }}</span>
-        </button>
-        <div class="faq-body" *ngIf="openFaqIndex === i">
-          <p>{{ t.translate(item.a) }}</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 11. Final Aurora CTA Band (SandVPN .cta-aurora) -->
-<section aria-labelledby="market-cta-title" class="cta-aurora">
-  <div class="aurora-spin" aria-hidden="true"></div>
-  <div class="container aurora-grid">
-    <div class="aurora-copy">
-      <span class="aurora-pill">★ {{ t.translate('home.cta.eyebrow') }}</span>
-      <h2 id="market-cta-title">
-        {{ t.translate('home.cta.title1') }} <span class="gx-amber">{{ t.translate('home.cta.title2') }}</span>
-      </h2>
-      <p>{{ t.translate('home.cta.desc') }}</p>
-      <div class="aurora-actions">
-        <a routerLink="/contact" class="btn-premium">
-          {{ t.translate('nav.partner') }} <span aria-hidden="true" class="arrow">→</span>
-        </a>
-        <a routerLink="/products" class="btn-ghost">
-          {{ t.translate('home.hero.catalog_btn') }}
-        </a>
-      </div>
-    </div>
-
-    <div class="aurora-card">
-      <span class="aurora-card-label">AMDAL FOOD // B2B DIRECT</span>
-      <div class="aurora-badges">
-        <span>CRUNCHIX</span>
-        <span>L’ANTICO 1909</span>
-        <span>12 × 150 G</span>
-        <span>EXPORT</span>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <app-footer></app-footer>

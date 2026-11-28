@@ -1,15 +1,58 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import {
+  AbstractControl,
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  ValidationErrors,
+  ValidatorFn
+} from '@angular/forms';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { TranslationService } from '../../services/translation.service';
 
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+const PHONE_FORMAT_REGEX = /^\+?[0-9\s\-().]{8,20}$/;
+
+function requiredNonBlank(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const val = (control.value ?? '').toString().trim();
+    return val.length > 0 ? null : { required: true };
+  };
+}
+
+function strictEmailValidator(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const raw = (control.value ?? '').toString();
+    if (!raw.trim()) {
+      return null;
+    }
+    if (/\s/.test(raw) || raw.includes('..') || !EMAIL_REGEX.test(raw)) {
+      return { invalidEmail: true };
+    }
+    return null;
+  };
+}
+
+function strictPhoneValidator(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const raw = (control.value ?? '').toString().trim();
+    if (!raw) {
+      return null;
+    }
+    const digitsCount = raw.replace(/\D/g, '').length;
+    if (!PHONE_FORMAT_REGEX.test(raw) || digitsCount < 8 || digitsCount > 15) {
+      return { invalidPhone: true };
+    }
+    return null;
+  };
+}
+
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, NavBarComponent, FooterComponent],
+  imports: [CommonModule, ReactiveFormsModule, NavBarComponent, FooterComponent],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css'
 })
@@ -32,22 +75,28 @@ export class ContactComponent {
     }
   };
 
-  formData = {
-    name: '',
-    company: '',
-    country: 'France',
-    activity: '',
-    email: '',
-    dialCode: '+33',
-    phone: '',
-    message: ''
-  };
+  readonly publicPhoneDisplay = '+33 7 73 17 35 72';
+  readonly publicPhoneHref = 'tel:+33773173572';
+  readonly publicGmail = 'Contact.amdalfood@gmail.com';
+  readonly publicServiceEmail = 'customerservice@amdalfood.com';
 
+  contactForm: FormGroup;
   isSubmitting = false;
-  submitSuccess = false;
-  errorMessage = '';
+  isSubmitted = false;
+  showFormAlert = false;
 
-  constructor(public t: TranslationService) {}
+  constructor(
+    private fb: FormBuilder,
+    public t: TranslationService
+  ) {
+    this.contactForm = this.fb.group({
+      name: ['', [requiredNonBlank()]],
+      company: ['', [requiredNonBlank()]],
+      email: ['', [requiredNonBlank(), strictEmailValidator()]],
+      phone: ['', [requiredNonBlank(), strictPhoneValidator()]],
+      message: ['', [requiredNonBlank()]]
+    });
+  }
 
   get targetEmail(): string {
     return this.IS_TEST_MODE
@@ -62,31 +111,100 @@ export class ContactComponent {
     return rawPhone.replace(/^00/, '').replace(/^\+/, '').replace(/\s+/g, '');
   }
 
-  async onSubmit(): Promise<void> {
-    this.errorMessage = '';
-    this.submitSuccess = false;
+  get directWhatsAppHref(): string {
+    return `https://wa.me/${this.targetWhatsApp}`;
+  }
 
-    const lang = this.t.getLanguage();
+  isFieldInvalid(fieldName: string): boolean {
+    const ctrl = this.contactForm.get(fieldName);
+    return !!ctrl && ctrl.invalid && (ctrl.dirty || ctrl.touched);
+  }
 
-    if (
-      !this.formData.name.trim() ||
-      !this.formData.company.trim() ||
-      !this.formData.country.trim() ||
-      !this.formData.message.trim()
-    ) {
-      this.errorMessage = this.t.translate('contact.form.err_required');
+  isFieldValid(fieldName: string): boolean {
+    const ctrl = this.contactForm.get(fieldName);
+    return !!ctrl && ctrl.valid && (ctrl.dirty || ctrl.touched);
+  }
+
+  getFieldError(fieldName: string): string {
+    const ctrl = this.contactForm.get(fieldName);
+    if (!ctrl || !ctrl.errors || !(ctrl.dirty || ctrl.touched)) {
+      return '';
+    }
+    if (ctrl.errors['required']) {
+      return this.t.translate('contact.form.err_field_required');
+    }
+    if (ctrl.errors['invalidEmail']) {
+      return this.t.translate('contact.form.err_email');
+    }
+    if (ctrl.errors['invalidPhone']) {
+      return this.t.translate('contact.form.err_phone');
+    }
+    return '';
+  }
+
+  onEmailInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const cleaned = input.value.replace(/\s+/g, '');
+    if (cleaned !== input.value) {
+      input.value = cleaned;
+      this.contactForm.get('email')?.setValue(cleaned);
+    }
+  }
+
+  onPhoneKeyDown(event: KeyboardEvent): void {
+    const allowedControlKeys = [
+      'Backspace', 'Delete', 'Tab', 'Escape', 'Enter',
+      'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'
+    ];
+    if (allowedControlKeys.includes(event.key) || event.ctrlKey || event.metaKey) {
       return;
     }
 
-    if (!this.formData.email.trim() && !this.formData.phone.trim()) {
-      this.errorMessage = this.t.translate('contact.form.err_contact');
+    const input = event.target as HTMLInputElement;
+    if (event.key === '+') {
+      const selStart = input.selectionStart ?? 0;
+      if (selStart !== 0 || input.value.includes('+')) {
+        event.preventDefault();
+      }
+      return;
+    }
+
+    if (!/^[0-9\s\-().]$/.test(event.key)) {
+      event.preventDefault();
+    }
+  }
+
+  onPhoneInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    let cleaned = input.value.replace(/[^0-9+\s\-().]/g, '');
+    const hasLeadingPlus = cleaned.startsWith('+');
+    cleaned = cleaned.replace(/\+/g, '');
+    if (hasLeadingPlus) {
+      cleaned = '+' + cleaned;
+    }
+    if (cleaned !== input.value) {
+      input.value = cleaned;
+      this.contactForm.get('phone')?.setValue(cleaned);
+    }
+  }
+
+  async onSubmit(): Promise<void> {
+    this.showFormAlert = false;
+
+    if (this.contactForm.invalid) {
+      this.contactForm.markAllAsTouched();
+      this.showFormAlert = true;
       return;
     }
 
     this.isSubmitting = true;
-    const fullPhone = this.formData.phone.trim()
-      ? `${this.formData.dialCode} ${this.formData.phone.trim()}`
-      : '-';
+    const lang = this.t.getLanguage();
+    const { name, company, email, phone, message } = this.contactForm.value;
+    const cleanName = (name ?? '').trim();
+    const cleanCompany = (company ?? '').trim();
+    const cleanEmail = (email ?? '').trim();
+    const cleanPhone = (phone ?? '').trim();
+    const cleanMessage = (message ?? '').trim();
 
     try {
       await fetch(`https://formsubmit.co/ajax/${this.targetEmail}`, {
@@ -96,14 +214,12 @@ export class ContactComponent {
           Accept: 'application/json'
         },
         body: JSON.stringify({
-          _subject: `AMDAL FOOD B2B (${lang.toUpperCase()}) - ${this.formData.company}`,
-          Nom: this.formData.name,
-          Entreprise: this.formData.company,
-          Pays: this.formData.country,
-          Activite: this.formData.activity || '-',
-          Email: this.formData.email || '-',
-          Telephone: fullPhone,
-          Message: this.formData.message
+          _subject: `AMDAL FOOD B2B (${lang.toUpperCase()}) - ${cleanCompany}`,
+          Nom: cleanName,
+          Societe: cleanCompany,
+          Email: cleanEmail,
+          Telephone: cleanPhone,
+          Message: cleanMessage
         })
       });
     } catch (e) {
@@ -112,74 +228,34 @@ export class ContactComponent {
 
     const waLabels =
       lang === 'de'
-        ? {
-            title: '*Neue B2B-Anfrage - AMDAL FOOD*',
-            name: 'Name',
-            company: 'Unternehmen',
-            country: 'Land',
-            activity: 'Tätigkeit',
-            email: 'E-Mail',
-            phone: 'Telefon',
-            message: 'Nachricht'
-          }
+        ? { title: '*Neue B2B-Anfrage - AMDAL FOOD*', name: 'Name', company: 'Unternehmen', email: 'E-Mail', phone: 'Telefon', message: 'Nachricht' }
         : lang === 'en'
-        ? {
-            title: '*New B2B Inquiry - AMDAL FOOD*',
-            name: 'Name',
-            company: 'Company',
-            country: 'Country',
-            activity: 'Activity',
-            email: 'Email',
-            phone: 'Phone',
-            message: 'Message'
-          }
-        : lang === 'ar'
-        ? {
-            title: '*طلب تجاري جديد - AMDAL FOOD*',
-            name: 'الاسم',
-            company: 'الشركة',
-            country: 'الدولة',
-            activity: 'النشاط',
-            email: 'البريد الإلكتروني',
-            phone: 'الهاتف',
-            message: 'الرسالة'
-          }
-        : {
-            title: '*Nouvelle demande - AMDAL FOOD*',
-            name: 'Nom',
-            company: 'Entreprise',
-            country: 'Pays',
-            activity: 'Activité',
-            email: 'Email',
-            phone: 'Téléphone',
-            message: 'Message'
-          };
+        ? { title: '*New B2B Inquiry - AMDAL FOOD*', name: 'Name', company: 'Company', email: 'Email', phone: 'Phone', message: 'Message' }
+        : { title: '*Nouvelle demande - AMDAL FOOD*', name: 'Nom', company: 'Société', email: 'Email', phone: 'Téléphone', message: 'Message' };
 
     const waText =
       `${waLabels.title}\n\n` +
-      `*${waLabels.name} :* ${this.formData.name}\n` +
-      `*${waLabels.company} :* ${this.formData.company}\n` +
-      `*${waLabels.country} :* ${this.formData.country}\n` +
-      `*${waLabels.activity} :* ${this.formData.activity || '-'}\n` +
-      `*${waLabels.email} :* ${this.formData.email || '-'}\n` +
-      `*${waLabels.phone} :* ${fullPhone}\n\n` +
-      `*${waLabels.message} :*\n${this.formData.message}`;
+      `*${waLabels.name} :* ${cleanName}\n` +
+      `*${waLabels.company} :* ${cleanCompany}\n` +
+      `*${waLabels.email} :* ${cleanEmail}\n` +
+      `*${waLabels.phone} :* ${cleanPhone}\n\n` +
+      `*${waLabels.message} :*\n${cleanMessage}`;
 
-    const waUrl = `https://wa.me/${this.targetWhatsApp}?text=${encodeURIComponent(waText)}`;
-    window.open(waUrl, '_blank');
+    window.open(`https://wa.me/${this.targetWhatsApp}?text=${encodeURIComponent(waText)}`, '_blank');
 
     this.isSubmitting = false;
-    this.submitSuccess = true;
+    this.isSubmitted = true;
+  }
 
-    this.formData = {
+  resetForm(): void {
+    this.contactForm.reset({
       name: '',
       company: '',
-      country: lang === 'de' ? 'Deutschland' : 'France',
-      activity: '',
       email: '',
-      dialCode: lang === 'de' ? '+49' : '+33',
       phone: '',
       message: ''
-    };
+    });
+    this.showFormAlert = false;
+    this.isSubmitted = false;
   }
 }
