@@ -1,0 +1,110 @@
+<app-nav-bar></app-nav-bar>
+
+<div class="quality-page">
+  <!-- 1. Hero -->
+  <section aria-labelledby="quality-title" class="hero-wrap">
+    <div class="grid-strong" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="animate-fade-up">
+        <p class="v2-eyebrow">{{ t.translate('qual.eyebrow') }}</p>
+        <h1 id="quality-title">
+          {{ t.translate('qual.title1') }}
+          <span class="gx-blue">{{ t.translate('qual.title2') }}</span>
+        </h1>
+        <p class="hero-desc">{{ t.translate('qual.subtitle') }}</p>
+
+        <div class="standards-strip">
+          <div class="std-pill" *ngFor="let s of standards">
+            <strong>{{ s.code }}</strong>
+            <span>{{ t.translate(s.labelKey) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual animate-fade-up">
+        <div class="visual-box">
+          <img src="assets/images/cheddar.jpg" alt="CRUNCHIX Baked Cheddar Corn Sticks 150g">
+          <div class="visual-caption">
+            <span>CRUNCHIX Baked Cheddar Corn Sticks 150g</span>
+            <code>EAN 3760458700156</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Les 3 Piliers Qualité & Conformité -->
+  <section aria-labelledby="pillars-title" class="pillars-section">
+    <div class="container">
+      <p class="v2-eyebrow amber">{{ t.translate('qual.pillars_eyebrow') }}</p>
+      <h2 id="pillars-title" class="section-h2">
+        {{ t.translate('qual.pillars_t1') }} <span class="gx-amber">{{ t.translate('qual.pillars_t2') }}</span>
+      </h2>
+
+      <div class="pillars-grid">
+        <article class="pillar-card card-lift">
+          <span class="pillar-num">{{ t.translate('qual.p1.tag') }}</span>
+          <h3>{{ t.translate('qual.p1.title') }}</h3>
+          <p>{{ t.translate('qual.p1.desc') }}</p>
+          <ul>
+            <li><span aria-hidden="true">✓</span> {{ t.translate('qual.p1.b1') }}</li>
+            <li><span aria-hidden="true">✓</span> {{ t.translate('qual.p1.b2') }}</li>
+            <li><span aria-hidden="true">✓</span> {{ t.translate('qual.p1.b3') }}</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card card-lift">
+          <span class="pillar-num">{{ t.translate('qual.p2.tag') }}</span>
+          <h3>{{ t.translate('qual.p2.title') }}</h3>
+          <p>{{ t.translate('qual.p2.desc') }}</p>
+          <dl class="trace-list">
+            <div *ngFor="let item of traceabilitySpecs">
+              <dt>{{ t.translate(item.labelKey) }}</dt>
+              <dd>{{ item.valueKey ? t.translate(item.valueKey) : item.value }}</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="pillar-card card-lift">
+          <span class="pillar-num">{{ t.translate('qual.p3.tag') }}</span>
+          <h3>{{ t.translate('qual.p3.title') }}</h3>
+          <p>{{ t.translate('qual.p3.desc') }}</p>
+          <ul>
+            <li><span aria-hidden="true">✓</span> {{ t.translate('qual.p3.b1') }}</li>
+            <li><span aria-hidden="true">✓</span> {{ t.translate('qual.p3.b2') }}</li>
+            <li><span aria-hidden="true">✓</span> {{ t.translate('qual.p3.b3') }}</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Encart Fiches Techniques & Export -->
+  <section aria-labelledby="docs-cta-title" class="docs-cta-section">
+    <div class="container">
+      <div class="docs-banner">
+        <div>
+          <p class="v2-eyebrow amber">{{ t.translate('qual.docs.eyebrow') }}</p>
+          <h2 id="docs-cta-title">{{ t.translate('qual.docs.title') }}</h2>
+          <p>{{ t.translate('qual.docs.desc') }}</p>
+          <div class="docs-chips">
+            <span>{{ t.translate('srv.doc4.title') }}</span>
+            <span>{{ t.translate('srv.doc1.title') }}</span>
+            <span>EUR.1</span>
+            <span>HS Code</span>
+          </div>
+        </div>
+        <div class="docs-actions">
+          <a routerLink="/contact" class="btn-premium">
+            {{ t.translate('qual.docs.cta') }} <span aria-hidden="true" class="arrow">→</span>
+          </a>
+          <a routerLink="/products" class="btn-ghost">
+            {{ t.translate('home.hero.catalog_btn') }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,99 @@
+<app-nav-bar></app-nav-bar>
+
+<div class="services-page">
+  <!-- 1. Hero -->
+  <section aria-labelledby="services-title" class="hero-wrap">
+    <div class="grid-strong" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="animate-fade-up">
+        <p class="v2-eyebrow">{{ t.translate('srv.eyebrow') }}</p>
+        <h1 id="services-title">
+          {{ t.translate('srv.title1') }}
+          <span class="gx-blue">{{ t.translate('srv.title2') }}</span>
+        </h1>
+        <p class="hero-desc">{{ t.translate('srv.subtitle') }}</p>
+
+        <div class="hero-actions">
+          <a routerLink="/contact" class="btn-premium">
+            {{ t.translate('home.hero.quote_btn') }} <span aria-hidden="true" class="arrow">→</span>
+          </a>
+          <a routerLink="/products" class="btn-ghost">
+            {{ t.translate('home.hero.catalog_btn') }}
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card animate-fade-up">
+        <div class="hero-card-top">
+          <span class="mono-tag">AMDAL FOOD // FRANCE</span>
+          <span class="status-tag">ISO 22000 · 100% VEGAN</span>
+        </div>
+        <div class="hero-mosaic">
+          <img src="assets/images/sweet-pepper.jpg" alt="CRUNCHIX Sweet Pepper">
+          <img src="assets/images/cheddar.jpg" alt="CRUNCHIX Cheddar">
+          <img src="assets/images/hot-fire.jpg" alt="CRUNCHIX Hot Fire">
+        </div>
+        <div class="hero-card-foot">
+          <span>{{ t.translate('srv.card_foot') }}</span>
+          <a routerLink="/qualite-conformite">{{ t.translate('nav.quality') }} →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 4-Step Process -->
+  <section aria-labelledby="steps-title" class="steps-section">
+    <div class="container">
+      <p class="v2-eyebrow amber">{{ t.translate('srv.method_eyebrow') }}</p>
+      <h2 id="steps-title" class="section-h2">
+        {{ t.translate('srv.method_t1') }} <span class="gx-amber">{{ t.translate('srv.method_t2') }}</span>
+      </h2>
+
+      <div class="steps-list">
+        <article class="step-row card-lift" *ngFor="let step of steps">
+          <div class="step-main">
+            <div class="step-head">
+              <span class="step-num">{{ step.num }}</span>
+              <span class="step-tag">{{ t.translate(step.tagKey) }}</span>
+            </div>
+            <h3>{{ t.translate(step.titleKey) }}</h3>
+            <p>{{ t.translate(step.descKey) }}</p>
+            <ul class="step-bullets">
+              <li *ngFor="let bKey of step.bulletKeys"><span aria-hidden="true">✓</span> {{ t.translate(bKey) }}</li>
+            </ul>
+          </div>
+          <div class="step-visual">
+            <img [src]="step.image" [alt]="t.translate(step.titleKey)" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Conditionnement & Dossier Export -->
+  <section aria-labelledby="export-title" class="export-section">
+    <div class="container">
+      <div class="export-head">
+        <div>
+          <p class="v2-eyebrow">FRANCE · EUROPE · INTERNATIONAL</p>
+          <h2 id="export-title" class="section-h2">
+            {{ t.translate('srv.export_t1') }} <span class="gx-blue">{{ t.translate('srv.export_t2') }}</span>
+          </h2>
+        </div>
+        <a routerLink="/contact" class="btn-primary">
+          {{ t.translate('nav.contact') }} <span aria-hidden="true" class="arrow">→</span>
+        </a>
+      </div>
+
+      <div class="docs-grid">
+        <article class="doc-card card-lift" *ngFor="let doc of exportDocs">
+          <span class="doc-code">{{ doc.code }}</span>
+          <h3>{{ t.translate(doc.titleKey) }}</h3>
+          <p>{{ t.translate(doc.descKey) }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<app-footer></app-footer>

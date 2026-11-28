@@ -202,7 +202,7 @@
       </div>
 
       <div aria-label="Conditionnement et poids net" class="panel">
-        <span class="panel-badge">FORMAT PRO B2B</span>
+        <span class="panel-badge">{{ t.translate('prod.carton.pro_badge') }}</span>
         <dl>
           <div>
             <dt>12 × 150 g</dt>
@@ -247,7 +247,7 @@
           <div class="active-card-head">
             <div>
               <h3>{{ activeLantico.labelKey ? t.translate(activeLantico.labelKey) : activeLantico.label }}</h3>
-              <span class="active-sub">{{ activeLantico.subtitle }}</span>
+              <span class="active-sub">{{ activeLantico.subtitleKey ? t.translate(activeLantico.subtitleKey) : activeLantico.subtitle }}</span>
             </div>
             <div *ngIf="activeLantico.intensity" class="intensity-badge">
               <span>{{ t.translate('prod.lantico.intensity') }}</span>

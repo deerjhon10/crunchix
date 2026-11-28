@@ -1,12 +1,35 @@
-<!-- Top Amber Promo Announcement Bar (SandVPN signature) -->
-<a routerLink="/products" class="promo-strip">
-  <span>{{ t.translate('nav.promo') }}</span>
-</a>
+<!-- Top Yellow/Amber Contact & Promo Bar -->
+<div class="promo-strip">
+  <div class="promo-inner">
+    <div class="top-contacts">
+      <a [href]="topBarPhoneHref" class="top-contact-link phone">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        <span>{{ topBarPhoneDisplay }}</span>
+      </a>
+
+      <span class="top-sep" aria-hidden="true">|</span>
+
+      <a [href]="'mailto:' + topBarEmail" class="top-contact-link">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+        <span>{{ topBarEmail }}</span>
+      </a>
+    </div>
+
+    <a routerLink="/products" class="promo-offer-link">
+      {{ t.translate('nav.promo') }}
+    </a>
+  </div>
+</div>
 
 <header class="nav-wrapper" [class.scrolled]="isScrolled">
   <div class="nav-bar" [class.floating]="isScrolled">
     <div class="nav-inner">
-      <a routerLink="/" class="brand" aria-label="AMDAL FOOD Accueil" (click)="closeMenu()">
+      <a routerLink="/" class="brand" aria-label="AMDAL FOOD" (click)="closeMenu()">
         <span class="brand-icon" aria-hidden="true">
           <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
             <path d="M16 2 28 7v9c0 7.2-5 12.6-12 14-7-1.4-12-6.8-12-14V7l12-5Z" fill="url(#afShield)"/>
@@ -26,27 +49,27 @@
         <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
           {{ t.translate('nav.home') }}
         </a>
+        <a routerLink="/services" routerLinkActive="active" class="nav-link">
+          {{ t.translate('nav.services') }}
+        </a>
+        <a routerLink="/qualite-conformite" routerLinkActive="active" class="nav-link">
+          {{ t.translate('nav.quality') }}
+        </a>
         <a routerLink="/products" routerLinkActive="active" class="nav-link">
           {{ t.translate('nav.products') }}
-        </a>
-        <a routerLink="/contact" routerLinkActive="active" class="nav-link">
-          {{ t.translate('nav.contact') }}
         </a>
       </nav>
 
       <div class="nav-actions">
-        <div class="lang-switch" role="group" aria-label="Choix de la langue">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
           <button type="button" (click)="changeLang('fr')" [class.active]="t.getLanguage() === 'fr'">FR</button>
           <button type="button" (click)="changeLang('en')" [class.active]="t.getLanguage() === 'en'">EN</button>
+          <button type="button" (click)="changeLang('de')" [class.active]="t.getLanguage() === 'de'">DE</button>
           <button type="button" (click)="changeLang('ar')" [class.active]="t.getLanguage() === 'ar'">AR</button>
         </div>
 
-        <a routerLink="/products" class="btn-nav-ghost">
-          {{ t.translate('nav.products') }}
-        </a>
-
         <a routerLink="/contact" class="btn-premium btn-nav-cta">
-          {{ t.translate('nav.partner') }}
+          {{ t.translate('nav.contact') }}
         </a>
 
         <button
@@ -67,14 +90,17 @@
         <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">
           {{ t.translate('nav.home') }}
         </a>
+        <a routerLink="/services" routerLinkActive="active" (click)="closeMenu()">
+          {{ t.translate('nav.services') }}
+        </a>
+        <a routerLink="/qualite-conformite" routerLinkActive="active" (click)="closeMenu()">
+          {{ t.translate('nav.quality') }}
+        </a>
         <a routerLink="/products" routerLinkActive="active" (click)="closeMenu()">
           {{ t.translate('nav.products') }}
         </a>
-        <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">
-          {{ t.translate('nav.contact') }}
-        </a>
         <a routerLink="/contact" class="btn-premium mobile-cta" (click)="closeMenu()">
-          {{ t.translate('nav.partner') }} <span class="arrow" aria-hidden="true">→</span>
+          {{ t.translate('nav.contact') }} <span class="arrow" aria-hidden="true">→</span>
         </a>
       </nav>
     </div>

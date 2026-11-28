@@ -14,8 +14,10 @@
         <h3>{{ t.translate('footer.discover') }}</h3>
         <ul>
           <li><a routerLink="/">{{ t.translate('nav.home') }}</a></li>
+          <li><a routerLink="/services">{{ t.translate('nav.services') }}</a></li>
+          <li><a routerLink="/qualite-conformite">{{ t.translate('nav.quality') }}</a></li>
           <li><a routerLink="/products">{{ t.translate('nav.products') }}</a></li>
-          <li><a routerLink="/contact">{{ t.translate('nav.partner') }}</a></li>
+          <li><a routerLink="/contact">{{ t.translate('nav.contact') }}</a></li>
         </ul>
       </div>
 
@@ -24,7 +26,7 @@
         <ul>
           <li><a routerLink="/products" fragment="crunchix-title">{{ t.translate('footer.crunchix_link') }}</a></li>
           <li><a routerLink="/products" fragment="lantico-title">{{ t.translate('footer.lantico_link') }}</a></li>
-          <li><a routerLink="/products" fragment="carton-title">Format Pro 12 × 150 g</a></li>
+          <li><a routerLink="/products" fragment="carton-title">{{ t.translate('footer.format_pro') }}</a></li>
         </ul>
       </div>
 
@@ -40,15 +42,15 @@
 
     <!-- Full-width Quick Catalogue Strip (SandVPN Download Bar style) -->
     <div class="quick-bar">
-      <span class="quick-label">CATALOGUE</span>
+      <span class="quick-label">{{ t.translate('footer.catalog_label') }}</span>
       <div class="quick-pills">
         <a routerLink="/products" fragment="hot-fire-title">CRUNCHIX Hot Fire</a>
-        <a routerLink="/products" fragment="sweet-pepper-title">CRUNCHIX Sweet Pepper</a>
-        <a routerLink="/products" fragment="cheddar-title">CRUNCHIX Cheddar</a>
+        <a routerLink="/products" fragment="sweet-pepper-title">CRUNCHIX {{ t.translate('flavor.sweet_pepper') }}</a>
+        <a routerLink="/products" fragment="cheddar-title">CRUNCHIX {{ t.translate('flavor.cheddar') }}</a>
         <a routerLink="/products" fragment="lantico-title">L’Antico Red 9</a>
         <a routerLink="/products" fragment="lantico-title">L’Antico Gold 7</a>
         <a routerLink="/products" fragment="lantico-title">L’Antico Orange 5</a>
-        <a routerLink="/products" fragment="lantico-title">Grains 1000 g</a>
+        <a routerLink="/products" fragment="lantico-title">{{ t.translate('prod.lantico.var_beans') }}</a>
         <a routerLink="/contact" class="accent-pill">{{ t.translate('nav.partner') }} →</a>
       </div>
     </div>

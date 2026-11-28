@@ -16,7 +16,7 @@ import { TranslationService } from '../../services/translation.service';
 export class ContactComponent {
   // =========================================================================
   // CONFIGURATION TEST / PRODUCTION (Switch)
-  // true  = Mode Test (deerjhon10@gmail.com / 00212707847648)
+  // true  = Mode Test
   // false = Mode Prod (Contact.amdalfood@gmail.com / 0033773173572)
   // =========================================================================
   readonly IS_TEST_MODE = true;
@@ -68,39 +68,26 @@ export class ContactComponent {
 
     const lang = this.t.getLanguage();
 
-    // 1. التحقق من الحقول الإلزامية (*)
     if (
       !this.formData.name.trim() ||
       !this.formData.company.trim() ||
       !this.formData.country.trim() ||
       !this.formData.message.trim()
     ) {
-      this.errorMessage =
-        lang === 'ar'
-          ? 'يرجى ملء جميع الحقول الإلزامية (*).'
-          : lang === 'en'
-          ? 'Please fill in all required fields (*).'
-          : 'Veuillez remplir tous les champs obligatoires (*).';
+      this.errorMessage = this.t.translate('contact.form.err_required');
       return;
     }
 
-    // 2. التحقق من وجود البريد الإلكتروني أو الهاتف على الأقل
     if (!this.formData.email.trim() && !this.formData.phone.trim()) {
-      this.errorMessage =
-        lang === 'ar'
-          ? 'يرجى إدخال وسيلة تواصل واحدة على الأقل (البريد الإلكتروني أو الهاتف).'
-          : lang === 'en'
-          ? 'Please provide at least one contact method (email or phone).'
-          : 'Veuillez renseigner au moins un moyen de contact (e-mail ou téléphone).';
+      this.errorMessage = this.t.translate('contact.form.err_contact');
       return;
     }
 
     this.isSubmitting = true;
     const fullPhone = this.formData.phone.trim()
       ? `${this.formData.dialCode} ${this.formData.phone.trim()}`
-      : 'Non renseigné';
+      : '-';
 
-    // 3. إرسال البريد الإلكتروني عبر FormSubmit AJAX
     try {
       await fetch(`https://formsubmit.co/ajax/${this.targetEmail}`, {
         method: 'POST',
@@ -109,30 +96,74 @@ export class ContactComponent {
           Accept: 'application/json'
         },
         body: JSON.stringify({
-          _subject: `Nouvelle demande AMDAL FOOD - ${this.formData.company}`,
+          _subject: `AMDAL FOOD B2B (${lang.toUpperCase()}) - ${this.formData.company}`,
           Nom: this.formData.name,
           Entreprise: this.formData.company,
           Pays: this.formData.country,
-          Activite: this.formData.activity || 'Non précisée',
-          Email: this.formData.email || 'Non renseigné',
+          Activite: this.formData.activity || '-',
+          Email: this.formData.email || '-',
           Telephone: fullPhone,
           Message: this.formData.message
         })
       });
     } catch (e) {
-      console.warn('Erreur lors de l’envoi email, ouverture de WhatsApp en secours.', e);
+      console.warn('Email delivery failed, opening WhatsApp fallback.', e);
     }
 
-    // 4. فتح محادثة WhatsApp بالرسالة المنسقة
+    const waLabels =
+      lang === 'de'
+        ? {
+            title: '*Neue B2B-Anfrage - AMDAL FOOD*',
+            name: 'Name',
+            company: 'Unternehmen',
+            country: 'Land',
+            activity: 'Tätigkeit',
+            email: 'E-Mail',
+            phone: 'Telefon',
+            message: 'Nachricht'
+          }
+        : lang === 'en'
+        ? {
+            title: '*New B2B Inquiry - AMDAL FOOD*',
+            name: 'Name',
+            company: 'Company',
+            country: 'Country',
+            activity: 'Activity',
+            email: 'Email',
+            phone: 'Phone',
+            message: 'Message'
+          }
+        : lang === 'ar'
+        ? {
+            title: '*طلب تجاري جديد - AMDAL FOOD*',
+            name: 'الاسم',
+            company: 'الشركة',
+            country: 'الدولة',
+            activity: 'النشاط',
+            email: 'البريد الإلكتروني',
+            phone: 'الهاتف',
+            message: 'الرسالة'
+          }
+        : {
+            title: '*Nouvelle demande - AMDAL FOOD*',
+            name: 'Nom',
+            company: 'Entreprise',
+            country: 'Pays',
+            activity: 'Activité',
+            email: 'Email',
+            phone: 'Téléphone',
+            message: 'Message'
+          };
+
     const waText =
-      `*Nouvelle demande - AMDAL FOOD*\n\n` +
-      `*Nom :* ${this.formData.name}\n` +
-      `*Entreprise :* ${this.formData.company}\n` +
-      `*Pays :* ${this.formData.country}\n` +
-      `*Activité :* ${this.formData.activity || '-'}\n` +
-      `*Email :* ${this.formData.email || '-'}\n` +
-      `*Téléphone :* ${fullPhone}\n\n` +
-      `*Message :*\n${this.formData.message}`;
+      `${waLabels.title}\n\n` +
+      `*${waLabels.name} :* ${this.formData.name}\n` +
+      `*${waLabels.company} :* ${this.formData.company}\n` +
+      `*${waLabels.country} :* ${this.formData.country}\n` +
+      `*${waLabels.activity} :* ${this.formData.activity || '-'}\n` +
+      `*${waLabels.email} :* ${this.formData.email || '-'}\n` +
+      `*${waLabels.phone} :* ${fullPhone}\n\n` +
+      `*${waLabels.message} :*\n${this.formData.message}`;
 
     const waUrl = `https://wa.me/${this.targetWhatsApp}?text=${encodeURIComponent(waText)}`;
     window.open(waUrl, '_blank');
@@ -140,14 +171,13 @@ export class ContactComponent {
     this.isSubmitting = false;
     this.submitSuccess = true;
 
-    // 5. تفريغ الحقول بعد الإرسال
     this.formData = {
       name: '',
       company: '',
-      country: 'France',
+      country: lang === 'de' ? 'Deutschland' : 'France',
       activity: '',
       email: '',
-      dialCode: '+33',
+      dialCode: lang === 'de' ? '+49' : '+33',
       phone: '',
       message: ''
     };

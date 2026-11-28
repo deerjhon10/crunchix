@@ -35,7 +35,7 @@
 
         <div class="location-card">
           <span class="location-tag">{{ t.translate('contact.loc.eyebrow') }}</span>
-          <h3>Île-de-France, France</h3>
+          <h3>{{ t.translate('footer.location') }}</h3>
           <p>{{ t.translate('contact.loc.desc') }}</p>
         </div>
       </aside>
@@ -53,11 +53,7 @@
         </div>
 
         <div *ngIf="submitSuccess" class="alert alert-success">
-          {{
-            t.getLanguage() === 'ar'
-              ? 'تم إرسال طلبكم بنجاح!'
-              : (t.getLanguage() === 'en' ? 'Your inquiry has been sent successfully!' : 'Votre demande a bien été envoyée !')
-          }}
+          {{ t.translate('contact.form.success') }}
         </div>
 
         <div class="fields">
@@ -94,7 +90,7 @@
 
           <label for="activity">
             {{ t.translate('contact.form.activity') }}
-            <input id="activity" type="text" name="activity" [(ngModel)]="formData.activity" placeholder="Ex. distributeur alimentaire, grossiste, enseigne...">
+            <input id="activity" type="text" name="activity" [(ngModel)]="formData.activity" [placeholder]="t.translate('contact.form.activity_ph')">
           </label>
         </div>
 
@@ -111,10 +107,10 @@
             <div>
               <span class="field-label">{{ t.translate('contact.form.phone') }}</span>
               <div class="phone">
-                <label for="dial-code" class="sr-only">Indicatif</label>
+                <label for="dial-code" class="sr-only">Dial code</label>
                 <input id="dial-code" name="dialCode" type="tel" [(ngModel)]="formData.dialCode" autocomplete="tel-country-code">
-                <label for="phone" class="sr-only">Numéro de téléphone</label>
-                <input id="phone" name="phone" type="tel" [(ngModel)]="formData.phone" autocomplete="tel-national" placeholder="Votre numéro">
+                <label for="phone" class="sr-only">{{ t.translate('contact.form.phone') }}</label>
+                <input id="phone" name="phone" type="tel" [(ngModel)]="formData.phone" autocomplete="tel-national" [placeholder]="t.translate('contact.form.phone_ph')">
               </div>
             </div>
           </div>

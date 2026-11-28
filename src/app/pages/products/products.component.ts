@@ -9,7 +9,8 @@ export interface LanticoVariant {
   id: string;
   label: string;
   labelKey?: string;
-  subtitle: string;
+  subtitle?: string;
+  subtitleKey?: string;
   intensity?: number;
   descKey: string;
   image: string;
@@ -37,7 +38,7 @@ export class ProductsComponent {
     {
       id: 'red',
       label: 'Red Premium',
-      subtitle: '10 capsules · Nespresso®',
+      subtitleKey: 'prod.lantico.sub_caps',
       intensity: 9,
       descKey: 'prod.lantico.var_red_desc',
       image: 'assets/images/lantico-caps-red.jpg',
@@ -46,7 +47,7 @@ export class ProductsComponent {
     {
       id: 'gold',
       label: 'Gold Exclusive',
-      subtitle: '10 capsules · Nespresso®',
+      subtitleKey: 'prod.lantico.sub_caps',
       intensity: 7,
       descKey: 'prod.lantico.var_gold_desc',
       image: 'assets/images/lantico-caps-gold.jpg',
@@ -55,7 +56,7 @@ export class ProductsComponent {
     {
       id: 'orange',
       label: 'Orange Arabica 100%',
-      subtitle: '10 capsules · Nespresso®',
+      subtitleKey: 'prod.lantico.sub_caps',
       intensity: 5,
       descKey: 'prod.lantico.var_orange_desc',
       image: 'assets/images/lantico-caps-orange.jpg',
@@ -65,7 +66,7 @@ export class ProductsComponent {
       id: 'beans',
       label: 'Gold Edition 1 kg',
       labelKey: 'prod.lantico.var_beans',
-      subtitle: '1000 g · Grains',
+      subtitleKey: 'prod.lantico.sub_beans',
       intensity: 8,
       descKey: 'prod.lantico.var_beans_desc',
       image: 'assets/images/lantico-grains-gold.jpg',

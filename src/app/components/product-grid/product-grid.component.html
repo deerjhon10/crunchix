@@ -1,0 +1,50 @@
+<div class="product-grid">
+  <article class="pg-card card-lift" *ngFor="let item of crunchixProducts">
+    <a routerLink="/products" [fragment]="item.fragment" class="pg-media">
+      <img [src]="item.image" [alt]="item.fallbackTitle" loading="lazy">
+      <span class="pg-brand">{{ item.brand }}</span>
+    </a>
+
+    <div class="pg-body">
+      <div class="pg-tags">
+        <span *ngFor="let badgeKey of item.badgeKeys">{{ t.translate(badgeKey) }}</span>
+      </div>
+
+      <h3>
+        <a routerLink="/products" [fragment]="item.fragment">
+          {{ item.brand }} · {{ t.translate(item.titleKey) }}
+        </a>
+      </h3>
+
+      <p class="pg-desc">{{ t.translate(item.taglineKey) }}</p>
+
+      <div class="pg-meta">
+        <span>{{ t.translate('grid.pack_info') }}</span>
+        <code>EAN {{ item.ean13 }}</code>
+      </div>
+
+      <div class="pg-actions">
+        <a routerLink="/products" [fragment]="item.fragment" class="pg-link">
+          {{ t.translate('grid.view_sheet') }} <span aria-hidden="true">→</span>
+        </a>
+        <a routerLink="/contact" class="pg-quote">
+          {{ t.translate('prod.cta_quote') }}
+        </a>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div class="lantico-mini card-lift" *ngIf="showLantico">
+  <div class="lantico-mini-media">
+    <img src="assets/images/lantico-caps.jpg" alt="Caffè L'Antico 1909" loading="lazy">
+  </div>
+  <div class="lantico-mini-copy">
+    <span class="pg-brand amber">CAFFÈ L’ANTICO 1909</span>
+    <h3>{{ t.translate('home.lantico.title') }}</h3>
+    <p>{{ t.translate('home.lantico.desc') }}</p>
+  </div>
+  <a routerLink="/products" fragment="lantico-title" class="btn-premium">
+    {{ t.translate('home.lantico.cta') }} <span aria-hidden="true" class="arrow">→</span>
+  </a>
+</div>

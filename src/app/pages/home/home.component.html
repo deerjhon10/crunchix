@@ -14,7 +14,7 @@
         <span class="gx-blue">{{ t.translate('home.hero.title3') }}</span>
       </h1>
 
-      <p class="hero-desc">{{ t.translate('home.hero.desc') }}</p>
+      <p class="hero-desc">{{ t.translate('home.hero.b2b_headline') }}</p>
 
       <div class="hero-actions">
         <a routerLink="/products" class="btn-primary">
@@ -23,14 +23,14 @@
         </a>
         <a routerLink="/contact" class="btn-ghost amber-tint">
           <span aria-hidden="true">★</span>
-          {{ t.translate('nav.partner') }}
+          {{ t.translate('home.hero.quote_btn') }}
         </a>
       </div>
 
       <ul class="trust-checks">
-        <li><span class="chk" aria-hidden="true">✓</span> {{ t.translate('home.hero.check1') }}</li>
-        <li><span class="chk" aria-hidden="true">✓</span> {{ t.translate('home.hero.check2') }}</li>
-        <li><span class="chk" aria-hidden="true">✓</span> {{ t.translate('home.hero.check3') }}</li>
+        <li><span class="chk" aria-hidden="true">✓</span> 100% Vegan &amp; Baked</li>
+        <li><span class="chk" aria-hidden="true">✓</span> ISO 22000 &amp; HACCP</li>
+        <li><span class="chk" aria-hidden="true">✓</span> GS1 / EAN-13 · INCO</li>
       </ul>
 
       <div class="suite-pills" role="tablist" aria-label="Sélection rapide produit">
@@ -52,10 +52,10 @@
       <div class="orbital-ring ring-inner" aria-hidden="true"></div>
 
       <span class="orbit-node node-1" aria-hidden="true">12 × 150 G</span>
-      <span class="orbit-node node-2" aria-hidden="true">100% MAÏS</span>
+      <span class="orbit-node node-2" aria-hidden="true">{{ t.translate('home.device.corn') }}</span>
       <span class="orbit-node node-3" aria-hidden="true">EST. 1909</span>
 
-      <article class="device-frame" aria-label="Aperçu produit AMDAL FOOD">
+      <article class="device-frame" aria-label="AMDAL FOOD">
         <div class="device-screen">
           <div class="device-top">
             <div class="device-status">
@@ -71,12 +71,12 @@
 
           <div class="device-metrics">
             <div>
-              <small>FORMAT</small>
+              <small>{{ t.translate('home.device.format') }}</small>
               <strong>{{ activeSlide.metricA }}</strong>
             </div>
             <div>
-              <small>LOGISTIQUE</small>
-              <strong>{{ activeSlide.metricB }}</strong>
+              <small>{{ t.translate('home.device.logistics') }}</small>
+              <strong>{{ t.translate(activeSlide.metricBKey) }}</strong>
             </div>
           </div>
 
@@ -90,36 +90,59 @@
 </section>
 
 <!-- 2. Infinite Horizontal Marquee -->
-<section class="marquee-section" aria-label="Marchés et partenaires">
+<section class="marquee-section" aria-label="Markets & Partners">
   <p class="marquee-label">{{ t.translate('home.marquee.label') }}</p>
   <div class="marquee">
     <div class="marquee-track">
-      <span class="marquee-pill" *ngFor="let item of marqueeItems">{{ item }}</span>
-      <span class="marquee-pill" *ngFor="let item of marqueeItems" aria-hidden="true">{{ item }}</span>
+      <span class="marquee-pill" *ngFor="let key of marqueeKeys">{{ t.translate(key) }}</span>
+      <span class="marquee-pill" *ngFor="let key of marqueeKeys" aria-hidden="true">{{ t.translate(key) }}</span>
     </div>
   </div>
 </section>
 
-<!-- 3. Stats Strip (bg-ink-800) -->
-<section class="stats-strip" aria-label="Chiffres clés">
-  <dl class="container stats-grid">
-    <div>
-      <dt>CRUNCHIX</dt>
-      <dd>{{ t.translate('home.stats.brand') }}</dd>
+<!-- 3. Bandeau Chiffres & Engagements Clés (4 cartes visuelles) -->
+<section class="stats-strip" aria-label="Key Commitments">
+  <div class="container kpi-grid">
+    <article class="kpi-card card-lift">
+      <span class="kpi-code">{{ t.translate('home.kpi.1.tag') }}</span>
+      <h3>{{ t.translate('home.kpi.1.title') }}</h3>
+      <p>{{ t.translate('home.kpi.1.desc') }}</p>
+    </article>
+    <article class="kpi-card card-lift">
+      <span class="kpi-code">{{ t.translate('home.kpi.2.tag') }}</span>
+      <h3>{{ t.translate('home.kpi.2.title') }}</h3>
+      <p>{{ t.translate('home.kpi.2.desc') }}</p>
+    </article>
+    <article class="kpi-card card-lift">
+      <span class="kpi-code">{{ t.translate('home.kpi.3.tag') }}</span>
+      <h3>{{ t.translate('home.kpi.3.title') }}</h3>
+      <p>{{ t.translate('home.kpi.3.desc') }}</p>
+    </article>
+    <article class="kpi-card card-lift">
+      <span class="kpi-code">{{ t.translate('home.kpi.4.tag') }}</span>
+      <h3>{{ t.translate('home.kpi.4.title') }}</h3>
+      <p>{{ t.translate('home.kpi.4.desc') }}</p>
+    </article>
+  </div>
+</section>
+
+<!-- 3b. Aperçu de nos Marques & Produits (composant product-grid) -->
+<section aria-labelledby="brands-overview-title" class="brands-overview">
+  <div class="container">
+    <div class="brands-head">
+      <div>
+        <p class="v2-eyebrow">{{ t.translate('home.offer.eyebrow') }}</p>
+        <h2 id="brands-overview-title" class="section-h2">
+          CRUNCHIX &amp; <span class="gx-amber">Caffè L’Antico 1909</span>
+        </h2>
+      </div>
+      <div class="brands-links">
+        <a routerLink="/services" class="btn-ghost">{{ t.translate('nav.services') }}</a>
+        <a routerLink="/qualite-conformite" class="btn-ghost">{{ t.translate('nav.quality') }}</a>
+      </div>
     </div>
-    <div>
-      <dt>12 × 150 g</dt>
-      <dd>{{ t.translate('home.stats.pack') }}</dd>
-    </div>
-    <div>
-      <dt>L’Antico 1909</dt>
-      <dd>{{ t.translate('prod.lantico.badge') }}</dd>
-    </div>
-    <div>
-      <dt>Île-de-France</dt>
-      <dd>{{ t.translate('home.stats.origin') }}</dd>
-    </div>
-  </dl>
+    <app-product-grid [showLantico]="true"></app-product-grid>
+  </div>
 </section>
 
 <!-- 4. Interactive Features Switcher (Dark Ground) -->
@@ -279,12 +302,12 @@
       <p class="sand-desc">{{ t.translate('home.lantico.desc') }}</p>
 
       <ul class="sand-list">
-        <li><span class="sand-chk" aria-hidden="true">✓</span> Red Premium · Intensité 9</li>
-        <li><span class="sand-chk" aria-hidden="true">✓</span> Gold Exclusive · Intensité 7</li>
-        <li><span class="sand-chk" aria-hidden="true">✓</span> Orange Arabica 100% · Grains 1000 g</li>
+        <li><span class="sand-chk" aria-hidden="true">✓</span> {{ t.translate('home.lantico.b1') }}</li>
+        <li><span class="sand-chk" aria-hidden="true">✓</span> {{ t.translate('home.lantico.b2') }}</li>
+        <li><span class="sand-chk" aria-hidden="true">✓</span> {{ t.translate('home.lantico.b3') }}</li>
       </ul>
 
-      <p class="sand-mono">NESPRESSO® COMPATIBLE · TORRÉFACTION TRADITIONNELLE · PRO &amp; RETAIL</p>
+      <p class="sand-mono">{{ t.translate('home.lantico.mono') }}</p>
 
       <a routerLink="/products" fragment="lantico-title" class="btn-premium">
         {{ t.translate('home.lantico.cta') }} <span aria-hidden="true" class="arrow">→</span>
@@ -311,7 +334,7 @@
   </div>
 </section>
 
-<!-- 9. International & B2B Formats Strip (bg-ink-800 — SandVPN Pricing Card Architecture) -->
+<!-- 9. International & B2B Formats Strip -->
 <section aria-labelledby="international-title" class="markets-band">
   <div class="container">
     <p class="v2-eyebrow amber">{{ t.translate('home.int.eyebrow') }}</p>
@@ -324,12 +347,12 @@
     <div class="market-cards">
       <article class="market-card">
         <span class="market-tag">FRANCE</span>
-        <h3>Île-de-France &amp; National</h3>
+        <h3>{{ t.translate('home.int.fr_title') }}</h3>
         <p>{{ t.translate('home.int.m1_desc') }}</p>
       </article>
 
       <article class="market-card best-card">
-        <span class="best-badge">FORMAT PRO</span>
+        <span class="best-badge">{{ t.translate('prod.carton.pro_badge') }}</span>
         <h3>12 × 150 g · 1,8 kg</h3>
         <p>{{ t.translate('home.offer.details_desc') }}</p>
         <a routerLink="/contact" class="btn-premium">{{ t.translate('nav.partner') }} →</a>

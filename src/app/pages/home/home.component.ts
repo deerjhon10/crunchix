@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { FooterComponent } from '../../components/footer/footer.component';
+import { ProductGridComponent } from '../../components/product-grid/product-grid.component';
 import { TranslationService } from '../../services/translation.service';
 
 interface HeroSlide {
@@ -12,7 +13,7 @@ interface HeroSlide {
   badge: string;
   image: string;
   metricA: string;
-  metricB: string;
+  metricBKey: string;
 }
 
 interface FeatureTab {
@@ -27,7 +28,7 @@ interface FeatureTab {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterLink, NavBarComponent, FooterComponent],
+  imports: [CommonModule, RouterLink, NavBarComponent, FooterComponent, ProductGridComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -40,7 +41,7 @@ export class HomeComponent {
       badge: 'SWEET PEPPER · 150 G',
       image: 'assets/images/sweet-pepper.jpg',
       metricA: '12 × 150 g',
-      metricB: '1,8 kg / carton'
+      metricBKey: 'home.device.carton_val'
     },
     {
       id: 'cheddar',
@@ -49,7 +50,7 @@ export class HomeComponent {
       badge: 'CHEDDAR · 150 G',
       image: 'assets/images/cheddar.jpg',
       metricA: '12 × 150 g',
-      metricB: '1,8 kg / carton'
+      metricBKey: 'home.device.carton_val'
     },
     {
       id: 'hot-fire',
@@ -58,16 +59,16 @@ export class HomeComponent {
       badge: 'HOT FIRE · 150 G',
       image: 'assets/images/hot-fire.jpg',
       metricA: '12 × 150 g',
-      metricB: '1,8 kg / carton'
+      metricBKey: 'home.device.carton_val'
     },
     {
       id: 'lantico',
       labelKey: 'prod.lantico.badge',
       brand: 'CAFFÈ L’ANTICO 1909',
-      badge: 'CAPSULES & GRAINS',
+      badge: 'ESPRESSO 1909',
       image: 'assets/images/lantico-caps.jpg',
       metricA: 'Red · Gold · Orange',
-      metricB: 'Grains 1000 g'
+      metricBKey: 'prod.lantico.var_beans'
     }
   ];
 
@@ -106,18 +107,14 @@ export class HomeComponent {
     }
   ];
 
-  marqueeItems = [
-    'France',
-    'Île-de-France',
-    'Europe',
-    'Centrales d’achat',
-    'Enseignes',
-    'Distributeurs',
-    'Grossistes',
-    'Détaillants',
-    'Franchisés',
-    'CRUNCHIX 150 g',
-    'Caffè L’Antico 1909'
+  marqueeKeys = [
+    'home.actor1',
+    'home.actor2',
+    'home.actor3',
+    'home.actor4',
+    'home.actor5',
+    'home.actor6',
+    'home.int.m2_title'
   ];
 
   faqs = [

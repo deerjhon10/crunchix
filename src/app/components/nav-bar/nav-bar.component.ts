@@ -11,6 +11,11 @@ import { TranslationService } from '../../services/translation.service';
   styleUrl: './nav-bar.component.css'
 })
 export class NavBarComponent {
+  // Coordonnées affichées dans la barre jaune supérieure (Top Bar)
+  readonly topBarPhoneDisplay = '+33 7 73 17 35 72';
+  readonly topBarPhoneHref = 'tel:+33773173572';
+  readonly topBarEmail = 'Contact.amdalfood@gmail.com';
+
   mobileMenuOpen = false;
   isScrolled = false;
   private isBrowser: boolean;
