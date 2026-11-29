@@ -30,7 +30,7 @@
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 0.78fr 1.22fr;
+  grid-template-columns: minmax(0, 1.22fr) minmax(280px, 0.78fr);
   gap: 28px;
   align-items: start;
 }
@@ -299,6 +299,27 @@ textarea.is-valid:focus {
   }
 }
 
+@media (max-width: 767px) {
+  .contact-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-form,
+  .success-card,
+  .info-card {
+    width: 100%;
+  }
+
+  .contact-form,
+  .success-card {
+    order: 1;
+  }
+
+  .info-card {
+    order: 2;
+  }
+}
 @media (max-width: 600px) {
   .submit-row .btn-forest {
     width: 100%;
